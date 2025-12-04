@@ -1,0 +1,104 @@
+
+<div class="cyber-hangman-arena">
+    <!-- Cyber Background Effects -->
+    <div class="cyber-grid-overlay"></div>
+    <div class="cyber-particles-hangman"></div>
+    
+    <!-- Back Button -->
+    <app-btn-volver></app-btn-volver>
+    
+    <!-- Game Blocked Overlay -->
+    <div *ngIf="teclasBloqueadas" class="cyber-overlay-blocked">
+        <div class="blocked-message">
+            <div class="blocked-icon">🔒</div>
+            <p>SISTEMA BLOQUEADO</p>
+            <div class="loading-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game Container -->
+    <div class="cyber-hangman-container">
+        
+        <!-- Game Header -->
+        <div class="game-header-cyber">
+            <h1 class="game-title-cyber">🎯 NEURAL HANGMAN</h1>
+            <p class="game-subtitle">Descifra el código antes de que el sistema te elimine</p>
+        </div>
+
+        <!-- Game Content Grid -->
+        <div class="game-content-grid">
+            
+            <!-- Left Panel - Letter Selection -->
+            <div class="letters-panel-cyber">
+                <div class="panel-header">
+                    <h3 *ngIf="juegoOn" class="instruction-text">⚡ SELECCIONA UNA LETRA</h3>
+                </div>
+                
+                <div class="alphabet-grid">
+                    <div *ngFor="let obj of abecedario">
+                        <button 
+                            class="letter-key-cyber" 
+                            [class.disabled]="!juegoOn || letraSeleccionada(obj)"
+                            [disabled]="!juegoOn || letraSeleccionada(obj)"
+                            (click)="letraElegida(obj)">
+                            {{obj.toUpperCase()}}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-cyber-restart" (click)="reiniciar()">
+                        🔄 REINICIAR MISIÓN
+                    </button>
+                </div>
+            </div>
+
+            <!-- Center Panel - Game Status -->
+            <div class="game-status-panel">
+                <div class="word-display-cyber">
+                    <h2 *ngIf="vidas>0" class="secret-word">
+                        CÓDIGO SECRETO: <span class="word-mask">{{mascara}}</span>
+                    </h2>
+                    <h2 *ngIf="vidas==0" class="game-over">
+                        🚨 MISIÓN FALLIDA<br>
+                        <span class="revealed-word">EL CÓDIGO ERA: {{palabraoculta}}</span>
+                    </h2>
+                </div>
+                
+                <div class="hangman-display">
+                    <img class="hangman-image-cyber" width="280" alt="Hangman State" src={{vidaImagen}}>
+                </div>
+
+                <div class="game-message-cyber">
+                    <h2 class="status-message">{{mensaje}}</h2>
+                    <h3 *ngIf="puntos > 0" class="points-display">
+                        ⭐ PUNTOS OBTENIDOS: <span class="points-value">{{puntos}}</span>
+                    </h3>
+                </div>
+            </div>
+
+            <!-- Right Panel - Game Stats -->
+            <div class="stats-panel-cyber">
+                <div class="lives-counter">
+                    <h3 *ngIf="vidas>0" class="lives-text">
+                        💚 VIDAS: <span class="lives-count">{{vidas}}</span>
+                    </h3>
+                </div>
+
+                <div class="used-letters-display">
+                    <h4 class="used-letters-title">LETRAS USADAS:</h4>
+                    <div class="used-letters-container">
+                        <span class="used-letters-text">{{letrasUsadas || 'Ninguna'}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification System -->
+    <div class="cyber-notification" [class.show]="Mensaje">
+        <div class="notification-content">{{Mensaje}}</div>
+    </div>
+</div>

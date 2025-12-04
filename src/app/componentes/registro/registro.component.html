@@ -1,0 +1,157 @@
+<!-- CyberGameHub Registration Terminal -->
+<div class="cyber-registration-arena">
+  <!-- Cyber Background Grid -->
+  <div class="cyber-grid-background"></div>
+  
+  <!-- Main Registration Container -->
+  <div class="cyber-terminal-container">
+    <div class="cyber-registration-terminal">
+      
+      <!-- Terminal Header -->
+      <div class="terminal-header-cyber">
+        <div class="terminal-controls">
+          <span class="control-dot red"></span>
+          <span class="control-dot yellow"></span>
+          <span class="control-dot green"></span>
+        </div>
+        <h2 class="terminal-title">
+          <span class="cyber-glow">⚡</span> Registro de Usuario
+        </h2>
+      </div>
+
+      <!-- Registration Form -->
+      <div class="terminal-body-cyber" *ngIf="logeando">
+        <form [formGroup]="formRegistro" #registroForm="ngForm" class="cyber-form">
+          
+          <!-- Nombre Field -->
+          <div class="cyber-input-group">
+            <div class="input-icon">
+              <span class="cyber-icon">👤</span>
+            </div>
+            <input type="text" 
+                   placeholder="Nombre *" 
+                   class="cyber-input" 
+                   name="nombre" 
+                   formControlName="nombre"
+                   [class.cyber-error]="formRegistro.get('nombre')?.invalid && formRegistro.get('nombre')?.touched">
+            <div class="cyber-input-border"></div>
+          </div>
+          <div *ngIf="formRegistro.get('nombre')?.invalid && formRegistro.get('nombre')?.touched" class="cyber-error-msg">
+            <small *ngIf="formRegistro.get('nombre')?.errors?.['required']">⚠️ El nombre es requerido</small>
+            <small *ngIf="formRegistro.get('nombre')?.errors?.['minlength']">⚠️ Mínimo 3 caracteres</small>
+            <small *ngIf="formRegistro.get('nombre')?.errors?.['pattern']">⚠️ Solo letras permitidas</small>
+          </div>
+          
+          <!-- Apellido Field -->
+          <div class="cyber-input-group">
+            <div class="input-icon">
+              <span class="cyber-icon">👤</span>
+            </div>
+            <input type="text" 
+                   placeholder="Apellido *" 
+                   class="cyber-input" 
+                   name="apellido" 
+                   formControlName="apellido"
+                   [class.cyber-error]="formRegistro.get('apellido')?.invalid && formRegistro.get('apellido')?.touched">
+            <div class="cyber-input-border"></div>
+          </div>
+          <div *ngIf="formRegistro.get('apellido')?.invalid && formRegistro.get('apellido')?.touched" class="cyber-error-msg">
+            <small *ngIf="formRegistro.get('apellido')?.errors?.['required']">⚠️ El apellido es requerido</small>
+            <small *ngIf="formRegistro.get('apellido')?.errors?.['minlength']">⚠️ Mínimo 2 caracteres</small>
+            <small *ngIf="formRegistro.get('apellido')?.errors?.['pattern']">⚠️ Solo letras permitidas</small>
+          </div>
+          
+          <!-- Email Field -->
+          <div class="cyber-input-group">
+            <div class="input-icon">
+              <span class="cyber-icon">📧</span>
+            </div>
+            <input type="email" 
+                   placeholder="Correo Electrónico *" 
+                   class="cyber-input" 
+                   name="email" 
+                   formControlName="email"
+                   [class.cyber-error]="formRegistro.get('email')?.invalid && formRegistro.get('email')?.touched">
+            <div class="cyber-input-border"></div>
+          </div>
+          <div *ngIf="formRegistro.get('email')?.invalid && formRegistro.get('email')?.touched" class="cyber-error-msg">
+            <small *ngIf="formRegistro.get('email')?.errors?.['required']">⚠️ El email es requerido</small>
+            <small *ngIf="formRegistro.get('email')?.errors?.['email']">⚠️ Formato de email inválido</small>
+          </div>
+          
+          <!-- Contraseña Field -->
+          <div class="cyber-input-group">
+            <div class="input-icon">
+              <span class="cyber-icon">🔐</span>
+            </div>
+            <input type="password" 
+                   placeholder="Contraseña * (6-8 caracteres)" 
+                   class="cyber-input" 
+                   name="contrasena" 
+                   formControlName="contrasena"
+                   [class.cyber-error]="formRegistro.get('contrasena')?.invalid && formRegistro.get('contrasena')?.touched">
+            <div class="cyber-input-border"></div>
+          </div>
+          <div *ngIf="formRegistro.get('contrasena')?.invalid && formRegistro.get('contrasena')?.touched" class="cyber-error-msg">
+            <small *ngIf="formRegistro.get('contrasena')?.errors?.['required']">⚠️ La contraseña es requerida</small>
+            <small *ngIf="formRegistro.get('contrasena')?.errors?.['minlength']">⚠️ Mínimo 6 caracteres</small>
+            <small *ngIf="formRegistro.get('contrasena')?.errors?.['maxlength']">⚠️ Máximo 8 caracteres</small>
+          </div>
+          
+          <!-- Confirmar Contraseña Field -->
+          <div class="cyber-input-group">
+            <div class="input-icon">
+              <span class="cyber-icon">🔐</span>
+            </div>
+            <input type="password" 
+                   placeholder="Reingresar contraseña *" 
+                   class="cyber-input" 
+                   name="contrasena2" 
+                   formControlName="contrasena2"
+                   [class.cyber-error]="formRegistro.get('contrasena2')?.invalid && formRegistro.get('contrasena2')?.touched">
+            <div class="cyber-input-border"></div>
+          </div>
+          <div *ngIf="formRegistro.get('contrasena2')?.invalid && formRegistro.get('contrasena2')?.touched" class="cyber-error-msg">
+            <small *ngIf="formRegistro.get('contrasena2')?.errors?.['required']">⚠️ Debe confirmar la contraseña</small>
+          </div>
+          <div *ngIf="formRegistro.get('contrasena')?.value !== formRegistro.get('contrasena2')?.value && formRegistro.get('contrasena2')?.touched && formRegistro.get('contrasena2')?.value" class="cyber-error-msg">
+            <small>⚠️ Las contraseñas no coinciden</small>
+          </div>
+        </form>
+      </div>
+
+      <!-- Cyber Progress Bar -->
+      <div *ngIf="!logeando" class="cyber-progress-container">
+        <div class="cyber-progress-bar">
+          <div class="cyber-progress-fill" 
+               [class]="clase" 
+               [style.width]="ProgresoDeAncho">
+            <span class="progress-text">{{progresoMensaje}} - {{progreso}}%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terminal Footer with Action Buttons -->
+      <div class="terminal-footer-cyber" *ngIf="logeando">
+        <button class="cyber-btn-primary" (click)="enviar()">
+          <span class="btn-glow">⚡</span> REGISTRARSE
+        </button>
+        
+        <div class="cyber-action-buttons">
+          <button type="button" class="cyber-btn-cancel" (click)="borrar()">
+            ❌ CANCELAR
+          </button>
+          <button type="button" class="cyber-btn-alt" routerLink="/login">
+            🔓 ACCEDER
+          </button>
+        </div>
+      </div>
+
+      <!-- Cyber Notification System -->
+      <div class="cyber-notification" [class.show]="Mensaje">
+        <span class="notification-icon">🔔</span>
+        <span class="notification-text">{{Mensaje}}</span>
+      </div>
+    </div>
+  </div>
+</div>

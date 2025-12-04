@@ -1,0 +1,448 @@
+
+/* CyberGameHub - Futuristic Results Leaderboard */
+
+.listado-root {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #040B14 0%, #0B1426 50%, #1A2332 100%);
+    padding: 80px 20px 20px;
+    overflow: hidden;
+}
+
+/* Cyber Grid Overlay */
+.listado-root::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    opacity: 0.6;
+    z-index: 1;
+}
+
+/* Quantum Particles Effect */
+.listado-root::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(1px 1px at 80px 100px, #00D4FF, transparent),
+        radial-gradient(1px 1px at 150px 50px, #00FFFF, transparent),
+        radial-gradient(1px 1px at 220px 30px, #00D4FF, transparent);
+    background-repeat: repeat;
+    background-size: 300px 200px;
+    opacity: 0.3;
+    pointer-events: none;
+    animation: quantumDrift 20s linear infinite;
+    z-index: 2;
+}
+
+@keyframes quantumDrift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-50px, -50px); }
+}
+
+.listado-container {
+    position: relative;
+    z-index: 10;
+    margin: 0 auto;
+    width: 90%;
+    max-width: 1200px;
+    background: linear-gradient(135deg, rgba(26, 35, 50, 0.95), rgba(11, 20, 38, 0.98));
+    border: 2px solid rgba(0, 212, 255, 0.4);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(15px);
+    overflow: hidden;
+}
+
+.listado-container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #00D4FF, #00FFFF, #0099CC, #00D4FF);
+    border-radius: 25px;
+    z-index: -1;
+    opacity: 0.6;
+    animation: borderPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes borderPulse {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+.listado-titulo {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.listado-titulo::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00D4FF, transparent);
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    0% { box-shadow: 0 0 5px #00D4FF; }
+    100% { box-shadow: 0 0 20px #00D4FF, 0 0 30px #00D4FF; }
+}
+
+
+.tabla-container {
+    margin-top: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.resultados-tabla {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: 'Orbitron', monospace;
+    background: transparent;
+    overflow: hidden;
+}
+
+.resultados-tabla thead {
+    background: linear-gradient(135deg, #00D4FF, #0099CC);
+    position: relative;
+}
+
+.resultados-tabla thead::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+    animation: tableHeaderShine 3s linear infinite;
+}
+
+@keyframes tableHeaderShine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.resultados-tabla th {
+    padding: 20px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: #0B1426;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    border: none;
+    position: relative;
+    z-index: 2;
+}
+
+.resultados-tabla tbody tr {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+    position: relative;
+}
+
+.fila-par {
+    background: linear-gradient(135deg, rgba(26, 35, 50, 0.8), rgba(11, 20, 38, 0.9));
+}
+
+.fila-impar {
+    background: linear-gradient(135deg, rgba(11, 20, 38, 0.8), rgba(4, 11, 20, 0.9));
+}
+
+.resultados-tabla tbody tr:hover {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 153, 204, 0.3)) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 212, 255, 0.3);
+}
+
+.resultados-tabla tbody tr:hover::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, #00D4FF, #00FFFF);
+    box-shadow: 0 0 10px #00D4FF;
+}
+
+.resultados-tabla td {
+    padding: 18px 20px;
+    font-size: 0.95rem;
+    border: none;
+    vertical-align: middle;
+    position: relative;
+}
+
+.usuario-cell {
+    font-weight: 700;
+    color: #00FFFF;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+    letter-spacing: 1px;
+}
+
+.juego-cell {
+    color: #FFFFFF;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.fecha-cell {
+    font-family: 'Orbitron', monospace;
+    color: #00D4FF;
+    letter-spacing: 1px;
+    text-shadow: 0 0 5px rgba(0, 212, 255, 0.3);
+}
+
+.puntos-cell {
+    font-weight: 900;
+    color: #00FF88;
+    text-align: right;
+    font-size: 1.1rem;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    position: relative;
+}
+
+.puntos-cell::before {
+    content: '◦';
+    position: absolute;
+    left: -15px;
+    color: #00D4FF;
+    animation: pointsPulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pointsPulse {
+    0% { opacity: 0.5; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+}
+
+.no-resultados {
+    text-align: center;
+    color: #FFFFFF;
+    font-size: 1.2rem;
+    padding: 60px 40px;
+    background: linear-gradient(135deg, rgba(26, 35, 50, 0.9), rgba(11, 20, 38, 0.95));
+    margin: 20px;
+    border-radius: 20px;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.no-resultados::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+    animation: noResultsPulse 4s ease-in-out infinite;
+}
+
+@keyframes noResultsPulse {
+    0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.3; }
+    50% { transform: scale(1.2) rotate(180deg); opacity: 0.7; }
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(0, 212, 255, 0.2);
+    border-radius: 50%;
+    border-top: 4px solid #00D4FF;
+    border-right: 4px solid #00FFFF;
+    animation: quantumSpin 1.5s linear infinite;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes quantumSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-subtitle {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin-top: 15px;
+    color: #B8C5D6;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 2;
+}
+
+.volver-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(45deg, #FF6B35, #FF8E53);
+    color: #FFFFFF;
+    padding: 12px 25px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    z-index: 1001;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.volver-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.volver-btn:hover {
+    background: linear-gradient(45deg, #FF8E53, #FFB366);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6);
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.volver-btn:hover::before {
+    left: 100%;
+}
+
+.volver-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(255, 107, 53, 0.4);
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .listado-root {
+        padding: 60px 15px 20px;
+    }
+    
+    .listado-container {
+        width: 95%;
+        padding: 25px 15px;
+    }
+    
+    .listado-titulo {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+    
+    .resultados-tabla th,
+    .resultados-tabla td {
+        padding: 12px 8px;
+        font-size: 0.8rem;
+    }
+    
+    .resultados-tabla th {
+        letter-spacing: 1px;
+    }
+    
+    .puntos-cell {
+        font-size: 0.9rem;
+    }
+    
+    .no-resultados {
+        padding: 40px 20px;
+        margin: 15px;
+        font-size: 1rem;
+    }
+    
+    .loading-spinner {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .volver-btn {
+        top: 15px;
+        left: 15px;
+        padding: 10px 20px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .listado-titulo {
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+    }
+    
+    .resultados-tabla {
+        font-size: 0.7rem;
+    }
+    
+    .resultados-tabla th,
+    .resultados-tabla td {
+        padding: 10px 6px;
+    }
+    
+    .tabla-container {
+        margin-top: 15px;
+    }
+    
+    .volver-btn {
+        padding: 8px 16px;
+        font-size: 0.75rem;
+    }
+}
+
+/* Tabla horizontal scroll para pantallas muy pequeñas */
+@media (max-width: 600px) {
+    .tabla-container {
+        overflow-x: auto;
+    }
+    
+    .resultados-tabla {
+        min-width: 500px;
+    }
+}

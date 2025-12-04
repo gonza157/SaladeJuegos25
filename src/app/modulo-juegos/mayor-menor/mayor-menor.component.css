@@ -1,0 +1,280 @@
+/* CyberGameHub - Quantum Cards Styles */
+
+.cyber-quantum-arena {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #040B14 0%, #0B1426 50%, #1A2332 100%);
+    padding: 70px 20px 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.cyber-grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.cyber-particles-quantum {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(1px 1px at 80px 100px, #00D4FF, transparent),
+        radial-gradient(1px 1px at 150px 50px, #00FFFF, transparent);
+    background-repeat: repeat;
+    background-size: 300px 200px;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.game-title-cyber {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.game-subtitle {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+    color: #B8C5D6;
+    text-align: center;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.quantum-game-card {
+    background: linear-gradient(135deg, rgba(26, 35, 50, 0.95), rgba(11, 20, 38, 0.98));
+    border: 2px solid rgba(0, 212, 255, 0.4);
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(15px);
+}
+
+.stats-dashboard-cyber {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #00FFFF;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.stat-label {
+    color: #B8C5D6;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-display-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    gap: 20px;
+}
+
+.card-frame-cyber {
+    width: 120px;
+    height: 180px;
+    border: 3px solid #00D4FF;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+.quantum-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-back {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a2332, #0b1426);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    font-weight: 900;
+    color: #00D4FF;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+}
+
+.prediction-buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.prediction-section {
+    margin-bottom: 15px;
+}
+
+.prediction-header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.prediction-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #00FFFF;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    margin: 0 0 5px 0;
+    text-transform: uppercase;
+}
+
+.prediction-subtitle {
+    font-size: 0.9rem;
+    color: #B8C5D6;
+    margin: 0;
+}
+
+.prediction-footer {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.comparison-text {
+    font-size: 0.85rem;
+    color: #9CA3AF;
+    margin: 0;
+    font-style: italic;
+}
+
+.prediction-button {
+    background: linear-gradient(135deg, rgba(26, 35, 50, 0.8), rgba(11, 20, 38, 0.9));
+    border: 2px solid transparent;
+    border-radius: 15px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.prediction-button.higher {
+    border-color: #4CAF50;
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(26, 35, 50, 0.9));
+}
+
+.prediction-button.equal {
+    border-color: #FF9800;
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.2), rgba(26, 35, 50, 0.9));
+}
+
+.prediction-button.lower {
+    border-color: #f44336;
+    background: linear-gradient(135deg, rgba(244, 67, 54, 0.2), rgba(26, 35, 50, 0.9));
+}
+
+.button-text {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #FFFFFF;
+    text-transform: uppercase;
+}
+
+.button-icon {
+    font-size: 1.8rem;
+}
+
+.prediction-button:hover:not(:disabled) {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.game-over-panel-cyber {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.restart-button-cyber {
+    background: linear-gradient(45deg, #00D4FF, #00FFFF);
+    border: none;
+    border-radius: 15px;
+    padding: 15px 30px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #0B1426;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+#snackbar {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(45deg, #1A2332, #2A3441);
+    border: 2px solid #00D4FF;
+    border-radius: 15px;
+    padding: 15px 25px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    text-align: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+#snackbar.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#snackbar.Ganador {
+    background: linear-gradient(45deg, #4CAF50, #66BB6A);
+    border-color: #4CAF50;
+    color: white;
+}
+
+#snackbar.Perdedor {
+    background: linear-gradient(45deg, #f44336, #ef5350);
+    border-color: #f44336;
+    color: white;
+}

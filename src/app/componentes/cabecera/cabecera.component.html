@@ -1,0 +1,44 @@
+<!-- CyberGameHub Header Section -->
+<header class="cyber-header">
+    <div class="header-container">
+      <div class="header-content">
+        <div class="logo-section">
+          <h3 class="cyber-title">
+            <span class="cyber-glow">🎮</span> CyberGameHub
+          </h3>
+        </div>
+        <!-- Futuristic Navigation -->				
+        <nav class="cyber-nav">
+          <div class="user-panel-cyber" >
+            <div *ngIf="!verificarSesion() && !isLoginPage()" class="auth-buttons">
+            <div><a routerLink="login" class="nav-link-cyber">🔐 Acceso</a></div>
+            <div><a routerLink="registro" class="nav-link-cyber register">⚡ Registrarse</a></div>
+          </div>
+          <div *ngIf="verificarSesion()" class="user-info">
+            <div><p class="welcome-msg">👤 Hola {{this.nombre}}!</p></div>
+            <div><a routerLink="/" (click)="cerrarSesion()" class="nav-link-cyber logout">🚪 Desconectar</a></div>
+            
+          </div></div>
+          <!-- Cyber Menu -->
+          <ul class="cyber-menu" *ngIf="verificarSesion()">
+            <li><a routerLink="/juegos" class="menu-item-cyber">🏠 Hub Central</a></li>
+            <li><a routerLink="/listado" class="menu-item-cyber">📊 Datos de Juego</a></li>
+            <li><a routerLink="chat" class="menu-item-cyber">💬 Chat Neural</a></li>
+            <li><a routerLink="encuesta" class="menu-item-cyber">📋 Feedback</a></li>
+            <li *ngIf="esAdmin()" class="admin-menu"><a routerLink="/admin/encuestas" class="menu-item-cyber">🔧 Admin Encuestas</a></li>
+            <li><a class="menu-item-cyber">ℹ️ Info</a>
+              <ul class="cyber-submenu">
+                <li><a routerLink="/quienSoy">🎮 Acerca del Sistema</a></li>
+              </ul>
+            </li>
+            
+            
+          </ul>
+          <ul class="main-menu primary-menu" *ngIf="!verificarSesion()">
+  
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+  

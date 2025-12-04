@@ -1,0 +1,33 @@
+
+<a routerLink="/home" class="volver-btn" onclick="history.back()">← Volver</a>
+<div class="chat-root">
+    <div class="chat-container">
+        <div class="chat-header">
+            💬 Chat Neural CyberGameHub
+        </div>
+
+        <div class="message-area" #messageArea>
+            <ng-container *ngFor="let msj of mensajes">
+                <div [ngClass]="{ 'message-bubble': true, 'sent': esMio(msj), 'received': !esMio(msj) }">
+                    <div *ngIf="esMio(msj)" class="sender-name">🤖 Yo</div>
+                    <div *ngIf="!esMio(msj)" class="sender-name">👤 {{ mostrarNombre(msj.usuario) }}</div>
+                    <div>{{ msj.mensaje }}</div>
+                    <div class="message-info">{{ (+msj.hora) | date: 'dd/MM/yyyy - HH:mm' }}</div>
+                </div>
+            </ng-container>
+        </div>
+
+        <div class="input-area">
+            <input
+                type="text"
+                placeholder="🚀 Transmite tu mensaje a la red neural..."
+                [(ngModel)]="mensaje.texto"
+                (keydown.enter)="guardarMensaje()"
+                aria-label="Escribe un mensaje"
+            />
+            <button (click)="guardarMensaje()" [disabled]="!mensaje.texto || !mensaje.texto.trim()">
+                📡 Transmitir
+            </button>
+        </div>
+    </div>
+</div>

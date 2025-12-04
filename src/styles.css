@@ -1,0 +1,198 @@
+/* CyberGameHub - Futuristic Gaming Platform Styles */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;600&display=swap');
+
+/* Global Futuristic Variables */
+:root {
+  --primary-cyber: #00D4FF;
+  --secondary-dark: #0B1426;
+  --accent-cyan: #00FFFF;
+  --dark-space: #040B14;
+  --medium-dark: #1A2332;
+  --text-light: #FFFFFF;
+  --text-cyan: #00FFFF;
+  --glow-blue: 0 0 20px rgba(0, 212, 255, 0.6);
+  --glow-cyan: 0 0 15px rgba(0, 255, 255, 0.8);
+}
+
+/* Global Styles */
+* {
+  box-sizing: border-box;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Exo 2', sans-serif;
+  background: linear-gradient(135deg, var(--dark-space) 0%, var(--secondary-dark) 50%, var(--medium-dark) 100%);
+  color: var(--text-light);
+  height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Optimized Background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(0, 255, 255, 0.05) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Typography Enhancements */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Orbitron', monospace;
+  text-shadow: var(--glow-blue);
+}
+
+/* Responsive Typography */
+h1 { 
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.2;
+}
+
+h2 { 
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.3;
+}
+
+h3 { 
+  font-size: clamp(1.2rem, 2.5vw, 2rem);
+  line-height: 1.4;
+}
+
+h4 { 
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  line-height: 1.4;
+}
+
+p {
+  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+  line-height: 1.6;
+}
+
+/* Button Styles Futuristic */
+.btn-futuristic {
+  background: linear-gradient(45deg, var(--primary-cyber), var(--accent-cyan));
+  border: 2px solid var(--primary-cyber);
+  color: var(--secondary-dark);
+  padding: clamp(8px, 1.5vw, 12px) clamp(15px, 3vw, 25px);
+  border-radius: 8px;
+  font-family: 'Orbitron', monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  transition: all 0.2s ease;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+.btn-futuristic:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+  color: var(--secondary-dark);
+}
+
+/* Card Styles Futuristic */
+.card-futuristic {
+  background: rgba(26, 35, 50, 0.8);
+  border: 1px solid var(--primary-cyber);
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+  box-shadow: 
+    var(--glow-blue),
+    inset 0 1px 0 rgba(0, 212, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.card-futuristic:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 0 40px rgba(0, 212, 255, 0.6),
+    inset 0 1px 0 rgba(0, 212, 255, 0.3);
+}
+
+/* Scrollbar Futuristic */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--secondary-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--primary-cyber), var(--accent-cyan));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cyan);
+}
+
+/* Responsive Design Media Queries */
+@media screen and (max-width: 1200px) {
+  .header-container {
+    padding: 0 15px;
+  }
+  
+  .cyber-nav {
+    gap: 20px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  body, html {
+    font-size: 14px;
+  }
+  
+  .cyber-header {
+    padding: 8px 0;
+  }
+  
+  .header-container {
+    padding: 0 10px;
+  }
+  
+  .cyber-nav {
+    gap: 10px;
+  }
+  
+  .nav-link-cyber {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+  
+  .card-futuristic {
+    margin: 10px;
+    padding: 15px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .header-content {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .cyber-nav {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .nav-link-cyber {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+  
+  .btn-futuristic {
+    font-size: 12px;
+    padding: 8px 15px;
+  }
+}

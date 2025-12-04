@@ -1,0 +1,154 @@
+<!-- CyberGameHub - Quantum Cards Arena -->
+<div class="cyber-quantum-arena">
+    <!-- Animated Background Effects -->
+    <div class="cyber-grid-overlay"></div>
+    <div class="cyber-particles-quantum"></div>
+    
+    <!-- Tech Overlay -->
+    <div class="tech-overlay-effects"></div>
+
+    <!-- Back Button -->
+    <div class="back-button-container">
+        <app-btn-volver></app-btn-volver>
+    </div>
+
+    <!-- Block Overlay -->
+    <div *ngIf="teclasBloqueadas" class="quantum-overlay-bloqueo"></div>
+
+    <!-- Main Container -->
+    <div class="cyber-quantum-container">
+        <!-- Game Header -->
+        <div class="game-header-cyber">
+            <h1 class="game-title-cyber">Mayor y Menor</h1>
+            <p class="game-subtitle">Predice el Futuro • Lee la Matrix</p>
+        </div>
+
+        <!-- Game Arena Card -->
+        <div class="quantum-game-card">
+            <!-- Stats Dashboard -->
+            <div class="stats-dashboard-cyber" *ngIf="!mostrarFin">
+                <div class="stat-item success">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <span class="stat-label">Predicciones</span>
+                        <span class="stat-value">{{cuenta}}</span>
+                    </div>
+                </div>
+                <div class="stat-item score">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-content">
+                        <span class="stat-label">Puntos</span>
+                        <span class="stat-value">{{puntos}}</span>
+                    </div>
+                </div>
+                <div class="stat-item lives">
+                    <div class="stat-icon">🛡️</div>
+                    <div class="stat-content">
+                        <span class="stat-label">Vidas Neurales</span>
+                        <span class="stat-value">{{vidas}}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Over Panel -->
+            <div class="game-over-panel-cyber" *ngIf="mostrarFin">
+                <div class="game-over-header">
+                    <div class="game-over-icon">🌌</div>
+                    <h2 class="game-over-title">Matrix Cuántica Cerrada</h2>
+                </div>
+                <div class="final-stats-display">
+                    <div class="final-stat-item">
+                        <span class="final-stat-label">Predicciones Exitosas</span>
+                        <span class="final-stat-value">{{cuenta}}</span>
+                        <span class="final-stat-unit">cartas leídas</span>
+                    </div>
+                    <div class="final-stat-item primary">
+                        <span class="final-stat-label">Energía Cuántica Total</span>
+                        <span class="final-stat-value">{{puntos}}</span>
+                        <span class="final-stat-unit">puntos</span>
+                    </div>
+                </div>
+                <div class="restart-section">
+                    <button class="restart-button-cyber" (click)="reload()">
+                        <span class="restart-text">Inicializar Nueva Matrix</span>
+                        <div class="restart-glow"></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Game Interface -->
+            <div class="quantum-play-interface" *ngIf="!mostrarFin">
+                <!-- Debug Info -->
+                <div *ngIf="!cartaPrincipal" style="text-align: center; color: red; margin: 20px;">
+                    <p>⚠️ Error: No se ha cargado la carta principal</p>
+                    <p>Debug info: {{cartas.length}} cartas definidas, {{cartas2.length}} cartas disponibles</p>
+                    <button 
+                        style="background: #ff0000; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer;"
+                        (click)="forzarInicializacion()">
+                        🔧 Forzar Carga de Cartas
+                    </button>
+                </div>
+                
+                <div class="card-display-section">
+                    <div class="current-card-container" *ngIf="cartaPrincipal">
+                        <div class="card-frame-cyber">
+                            <img 
+                                class="quantum-card-image" 
+                                [src]="cartaPrincipal.pathImg" 
+                                alt="Carta Cuántica Actual"
+                                (error)="onImageError(cartaPrincipal)">
+                            <div class="card-glow-effect"></div>
+                        </div>
+                        <div class="card-status-indicator">
+                            <span class="status-text">Estado Actual de la Matrix</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="prediction-section">
+                    <div class="prediction-header">
+                        <h3 class="prediction-title">Predicción Cuántica Requerida</h3>
+                        <p class="prediction-subtitle">Analiza la matriz de probabilidad de la próxima carta</p>
+                    </div>
+
+                    <div class="prediction-buttons-grid">
+                        <button 
+                            class="prediction-button higher" 
+                            (click)="play('mayor')">
+                            <div class="button-icon">⬆️</div>
+                            <span class="button-text">Valor Mayor</span>
+                            <div class="button-energy-ring"></div>
+                        </button>
+                        
+                        <button 
+                            class="prediction-button equal" 
+                            (click)="play('igual')">
+                            <div class="button-icon">⚖️</div>
+                            <span class="button-text">Valor Igual</span>
+                            <div class="button-energy-ring"></div>
+                        </button>
+                        
+                        <button 
+                            class="prediction-button lower" 
+                            (click)="play('menor')">
+                            <div class="button-icon">⬇️</div>
+                            <span class="button-text">Valor Menor</span>
+                            <div class="button-energy-ring"></div>
+                        </button>
+                    </div>
+
+                    <div class="prediction-footer">
+                        <p class="comparison-text">que la firma cuántica actual</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Message Display -->
+    <div 
+        id="snackbar" 
+        [class]="(Mensaje && (Mensaje.includes('Ganaste') || Mensaje.includes('Correcto'))) ? 'Ganador' : 'Perdedor'">
+        {{Mensaje}}
+    </div>
+</div>

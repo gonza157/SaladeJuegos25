@@ -1,0 +1,21 @@
+{"users": [
+{
+  "localId": "Bu3mOd7srEOKmNr3WFRHtOC0xL03",
+  "email": "admin@admin.com",
+  "emailVerified": false,
+  "passwordHash": "s+kIuoW4vi6wVV8JbkwFgNXJEw6k5UW9HwhpyLYEK0Owh7cCP2VkhE1BnKLc7/xdoKmkuYUQe0XrYypW6iOcKg==",
+  "salt": "96mMTpZ57giBIg==",
+  "lastSignedInAt": "1764705142449",
+  "createdAt": "1764705142449",
+  "providerUserInfo": []
+},
+{
+  "localId": "thsGxmQpITSXacD7jMMbn06rxOl2",
+  "email": "usuario@usuario.com",
+  "emailVerified": false,
+  "passwordHash": "PCCgAJfHRZcq05KUiqxfa4s3eGQ7TUflrESj688jCTJCrdqR0EW7Gypr/2+3qlqm5xEN/WeMX9Gpahib4ZQuhA==",
+  "salt": "/Z0Bo9lpAjJiJg==",
+  "lastSignedInAt": "1764705204053",
+  "createdAt": "1764704906023",
+  "providerUserInfo": []
+}]}

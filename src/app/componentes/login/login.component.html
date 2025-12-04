@@ -1,0 +1,115 @@
+<!-- CyberGameHub Login - Standalone Version -->
+<div class="cyber-login-background">
+    <div class="cyber-login-container">
+        <!-- Animated Background Elements -->
+        <div class="cyber-particles"></div>
+        <div class="cyber-grid-overlay"></div>
+        
+        <div class="login-card-cyber">
+            <!-- Login Header -->
+            <div class="login-header-cyber">
+                <div class="access-icon">🔐</div>
+                <h3 class="login-title-cyber">Acceso al Sistema</h3>
+                <p class="login-subtitle">CyberGameHub Neural Network</p>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="login-body-cyber">
+                <form #loginForm="ngForm" class="cyber-form">
+                    <!-- Email Field -->
+                    <div class="input-group-cyber">
+                        <div class="input-icon">
+                            <i class="icon">👤</i>
+                        </div>
+                        <input type="email" 
+                               placeholder="Correo Neural" 
+                               class="input-cyber" 
+                               name="uname" 
+                               required 
+                               email
+                               [(ngModel)]="this.user.email"
+                               #emailInput="ngModel">
+                        <div class="input-border-effect"></div>
+                    </div>
+                    <div *ngIf="emailInput.invalid && emailInput.touched" class="error-message-cyber">
+                        <small *ngIf="emailInput.errors?.['required']">⚠️ Identificación requerida</small>
+                        <small *ngIf="emailInput.errors?.['email']">⚠️ Formato de identificación inválido</small>
+                    </div>
+                    
+                    <!-- Password Field -->
+                    <div class="input-group-cyber">
+                        <div class="input-icon">
+                            <i class="icon">🔑</i>
+                        </div>
+                        <input type="password" 
+                               placeholder="Código de Acceso" 
+                               class="input-cyber" 
+                               name="psw" 
+                               [(ngModel)]="this.user.password" 
+                               required
+                               minlength="6"
+                               #passwordInput="ngModel">
+                        <div class="input-border-effect"></div>
+                    </div>
+                    <div *ngIf="passwordInput.invalid && passwordInput.touched" class="error-message-cyber">
+                        <small *ngIf="passwordInput.errors?.['required']">⚠️ Código de acceso requerido</small>
+                        <small *ngIf="passwordInput.errors?.['minlength']">⚠️ Código debe tener al menos 6 caracteres</small>
+                    </div> 
+                    
+                    <!-- Mensaje de Error Elegante -->
+                    <div class="error-notification-cyber" *ngIf="hayError && Mensaje">
+                        <div class="error-icon">⚠️</div>
+                        <div class="error-content">
+                            <h4 class="error-title">Error de Acceso</h4>
+                            <p class="error-message">{{Mensaje}}</p>
+                            <p class="error-hint">Verifique sus credenciales e intente nuevamente</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Login Buttons -->
+                    <div class="button-group-cyber" *ngIf="logeando">
+                        <button class="btn-cyber-login primary" 
+                                (click)="entrar()" 
+                                [disabled]="loginForm.invalid">
+                            <span class="btn-text">🚀 Iniciar Sesión</span>
+                        </button>
+                        
+                        <div class="quick-access">
+                            <p class="quick-text">Acceso Rápido:</p>
+                            <button class="btn-cyber-login admin" (click)="admin()">
+                                <span class="btn-text">👑 Admin</span>
+                            </button>
+                            <button class="btn-cyber-login user" (click)="usuario()">
+                                <span class="btn-text">👤 Usuario</span>
+                            </button>
+                            
+                            <!-- Separator -->
+                            <div class="separator-cyber"></div>
+                            
+                            <!-- Registro Button -->
+                            <p class="registro-text-inline">¿No tienes una cuenta neural?</p>
+                            <button class="btn-registro-inline" routerLink="/registro">
+                                <span class="btn-icon">⚡</span>
+                                <span class="btn-text">CREAR CUENTA NUEVA</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Loading Progress -->
+                    <div *ngIf="!logeando" class="loading-container-cyber">
+                        <div class="cyber-progress-bar">
+                            <div class="progress-fill" 
+                                 [class]="clase" 
+                                 [style.width]="ProgresoDeAncho">
+                                <div class="progress-glow"></div>
+                            </div>
+                        </div>
+                        <p class="loading-text">
+                            {{progresoMensaje}} - {{progreso}}%
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

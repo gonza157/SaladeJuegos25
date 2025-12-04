@@ -1,0 +1,163 @@
+
+<a routerLink="/juegos" class="volver-btn">← Volver</a>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<div class="encuesta-root">
+    <div class="encuesta-container">
+        <div class="encuesta-header">
+            � Encuesta de Satisfacción - CyberGameHub
+        </div>
+
+        <div class="encuesta-content">
+            <form [formGroup]="formularioEncuesta" (ngSubmit)="enviarEncuesta()">
+                <div class="form-columns">
+                    <div class="form-column">
+                      
+                        
+                        <div class="form-group">
+                            <label for="nombre">👤 Nombre Completo</label>
+                            <input type="text" id="nombre" formControlName="nombre" placeholder="Nombre y Apellido">
+                            <div *ngIf="formularioEncuesta.get('nombre')?.invalid && (formularioEncuesta.get('nombre')?.dirty || formularioEncuesta.get('nombre')?.touched)" class="error-message">
+                                ⚠️ Por favor ingresa tu nombre completo
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="edad">🎂 Edad</label>
+                            <input type="number" id="edad" formControlName="edad" placeholder="Años de edad">
+                            <div class="help-text">🎯 Debe estar entre 18 y 99 años.</div>
+                            <div *ngIf="formularioEncuesta.get('edad')?.invalid && (formularioEncuesta.get('edad')?.dirty || formularioEncuesta.get('edad')?.touched)" class="error-message">
+                                ⚠️ Por favor ingresa una edad válida entre 18 y 99 años
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefono">� Teléfono</label>
+                            <input type="tel" id="telefono" formControlName="telefono" placeholder="Número de teléfono">
+                            <div class="help-text">📞 Solo números (máximo 10 dígitos).</div>
+                            <div *ngIf="formularioEncuesta.get('telefono')?.invalid && (formularioEncuesta.get('telefono')?.dirty || formularioEncuesta.get('telefono')?.touched)" class="error-message">
+                                ⚠️ Por favor ingresa un número de teléfono válido
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>🎮 ¿Cuál es tu juego favorito?</label>
+                            <div class="button-group">
+                                <button type="button" [class.selected]="formularioEncuesta.get('juegoFavorito')?.value === 'Ahorcado'" 
+                                        (click)="seleccionarJuego('Ahorcado')">🎯 Ahorcado</button>
+                                <button type="button" [class.selected]="formularioEncuesta.get('juegoFavorito')?.value === 'Mayor o Menor'"
+                                        (click)="seleccionarJuego('Mayor o Menor')">🃏 Mayor o Menor</button>
+                                <button type="button" [class.selected]="formularioEncuesta.get('juegoFavorito')?.value === 'Preguntados'"
+                                        (click)="seleccionarJuego('Preguntados')">🧠 Preguntados</button>
+                                <button type="button" [class.selected]="formularioEncuesta.get('juegoFavorito')?.value === 'Carrera de Clickeo'"
+                                        (click)="seleccionarJuego('Carrera de Clickeo')">⚡ Carrera de Clickeo</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-column">
+                        
+                        
+                        <div class="form-group">
+                            <label class="generos-label">🎯 ¿Qué géneros de juegos te interesan?</label>
+                            <p class="generos-sublabel">Selecciona los tipos de juegos que más disfrutas</p>
+                            
+                            <div class="generos-grid">
+                                <div class="genero-card" [class.selected]="formularioEncuesta.get('generoEstrategia')?.value" (click)="toggleGenero('generoEstrategia')">
+                                    <div class="genero-icon">
+                                        <i class="fa-solid fa-chess"></i>
+                                    </div>
+                                    <div class="genero-name">Estrategia</div>
+                                    <div class="genero-check" *ngIf="formularioEncuesta.get('generoEstrategia')?.value">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="genero-card" [class.selected]="formularioEncuesta.get('generoLogica')?.value" (click)="toggleGenero('generoLogica')">
+                                    <div class="genero-icon">
+                                        <i class="fa-solid fa-puzzle-piece"></i>
+                                    </div>
+                                    <div class="genero-name">Lógica</div>
+                                    <div class="genero-check" *ngIf="formularioEncuesta.get('generoLogica')?.value">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="genero-card" [class.selected]="formularioEncuesta.get('generoAventura')?.value" (click)="toggleGenero('generoAventura')">
+                                    <div class="genero-icon">
+                                        <i class="fa-solid fa-book-open"></i>
+                                    </div>
+                                    <div class="genero-name">Lectura</div>
+                                    <div class="genero-check" *ngIf="formularioEncuesta.get('generoAventura')?.value">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="genero-card" [class.selected]="formularioEncuesta.get('generoDeportes')?.value" (click)="toggleGenero('generoDeportes')">
+                                    <div class="genero-icon">
+                                        <i class="fa-solid fa-futbol"></i>
+                                    </div>
+                                    <div class="genero-name">Deportes</div>
+                                    <div class="genero-check" *ngIf="formularioEncuesta.get('generoDeportes')?.value">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="genero-card" [class.selected]="formularioEncuesta.get('generoOtro')?.value" (click)="toggleGenero('generoOtro')">
+                                    <div class="genero-icon">
+                                        <i class="fa-solid fa-ellipsis"></i>
+                                    </div>
+                                    <div class="genero-name">Otros</div>
+                                    <div class="genero-check" *ngIf="formularioEncuesta.get('generoOtro')?.value">
+                                        <i class="fa-solid fa-check"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="frecuencia">📊 ¿Con qué frecuencia juegas en CyberGameHub?</label>
+                            <select id="frecuencia" formControlName="frecuencia" class="custom-select">
+                                <option value="" disabled>⚡ Selecciona tu frecuencia de juego</option>
+                                <option value="Diariamente">🌟 Diariamente</option>
+                                <option value="Varias veces por semana">💎 Varias veces por semana</option>
+                                <option value="Una vez por semana">🎮 Una vez por semana</option>
+                                <option value="Varias veces al mes">🎯 Varias veces al mes</option>
+                                <option value="Ocasionalmente">🔮 Ocasionalmente</option>
+                                <option value="Primera vez">🚀 Primera vez</option>
+                            </select>
+                            <div *ngIf="formularioEncuesta.get('frecuencia')?.invalid && (formularioEncuesta.get('frecuencia')?.dirty || formularioEncuesta.get('frecuencia')?.touched)" class="error-message">
+                                ⚠️ Por favor selecciona una opción
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>⭐ Califica tu experiencia (1=Malo, 10=Excelente)</label>
+                            <div class="rating-container">
+                                <span class="rating-value">{{formularioEncuesta.get('satisfaccion')?.value || 5}}</span>
+                                <input type="range" formControlName="satisfaccion" min="1" max="10" step="1" class="slider">
+                                <div class="rating-labels">
+                                    <span>💀 1</span>
+                                    <span>🌟 10</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="comentarios">💬 Comentarios Adicionales (Sugerencias)</label>
+                            <textarea id="comentarios" formControlName="comentarios" rows="4" placeholder="💡 Comparte tus ideas para mejorar la plataforma..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" [disabled]="formularioEncuesta.invalid || enviando" class="submit-btn">
+                        <span *ngIf="!enviando">� Enviar Encuesta</span>
+                        <span *ngIf="enviando">⏳ Enviando...</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+                <div id="snackbar">{{Mensaje}}</div>
+</div>

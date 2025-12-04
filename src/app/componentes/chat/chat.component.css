@@ -1,0 +1,483 @@
+/* CyberGameHub - Quantum Chat Interface */
+
+.chat-root {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #040B14 0%, #0B1426 50%, #1A2332 100%);
+    padding: 80px 20px 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Cyber Grid Overlay */
+.chat-root::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    opacity: 0.6;
+    z-index: 1;
+}
+
+/* Quantum Particles Effect */
+.chat-root::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(1px 1px at 80px 100px, #00D4FF, transparent),
+        radial-gradient(1px 1px at 150px 50px, #00FFFF, transparent),
+        radial-gradient(1px 1px at 220px 30px, #00D4FF, transparent);
+    background-repeat: repeat;
+    background-size: 300px 200px;
+    opacity: 0.3;
+    pointer-events: none;
+    animation: quantumDrift 20s linear infinite;
+    z-index: 2;
+}
+
+@keyframes quantumDrift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-50px, -50px); }
+}
+
+.chat-container {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 800px;
+    height: 80vh;
+    background: linear-gradient(135deg, rgba(26, 35, 50, 0.95), rgba(11, 20, 38, 0.98));
+    border: 2px solid rgba(0, 212, 255, 0.4);
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(15px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #00D4FF, #00FFFF, #0099CC, #00D4FF);
+    border-radius: 25px;
+    z-index: -1;
+    opacity: 0.6;
+    animation: borderPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes borderPulse {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+.chat-header {
+    background: linear-gradient(135deg, #00D4FF, #0099CC);
+    color: #0B1426;
+    padding: 20px;
+    text-align: center;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.4rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.chat-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: headerShine 3s linear infinite;
+}
+
+@keyframes headerShine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.message-area {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* Custom scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 212, 255, 0.6) transparent;
+}
+
+.message-area::-webkit-scrollbar {
+    width: 8px;
+}
+
+.message-area::-webkit-scrollbar-track {
+    background: rgba(26, 35, 50, 0.3);
+    border-radius: 10px;
+}
+
+.message-area::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00D4FF, #0099CC);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.message-area::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00FFFF, #00D4FF);
+}
+
+.message-bubble {
+    max-width: 75%;
+    border-radius: 20px;
+    padding: 15px 20px;
+    line-height: 1.5;
+    position: relative;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.message-bubble:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+.message-bubble.sent {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.8), rgba(0, 153, 204, 0.9));
+    color: #FFFFFF;
+    align-self: flex-end;
+    border-bottom-right-radius: 8px;
+    border-color: rgba(0, 212, 255, 0.4);
+}
+
+.message-bubble.received {
+    background: linear-gradient(135deg, rgba(74, 85, 104, 0.8), rgba(45, 55, 72, 0.9));
+    color: #FFFFFF;
+    align-self: flex-start;
+    border-bottom-left-radius: 8px;
+    border-color: rgba(116, 129, 141, 0.4);
+}
+
+.sender-name {
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Orbitron', monospace;
+}
+
+.message-bubble.sent .sender-name {
+    color: #0B1426;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.message-bubble.received .sender-name {
+    color: #00FFFF;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+}
+
+.message-info {
+    font-size: 0.7rem;
+    margin-top: 8px;
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 0.5px;
+    opacity: 0.8;
+}
+
+.message-bubble.sent .message-info {
+    text-align: right;
+    color: rgba(11, 20, 38, 0.8);
+}
+
+.message-bubble.received .message-info {
+    color: rgba(184, 197, 214, 0.8);
+}
+
+.input-area {
+    background: linear-gradient(135deg, rgba(26, 35, 50, 0.9), rgba(11, 20, 38, 0.95));
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    border-top: 2px solid rgba(0, 212, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.input-area input {
+    flex-grow: 1;
+    border-radius: 15px;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    background: linear-gradient(135deg, rgba(26, 35, 50, 0.8), rgba(11, 20, 38, 0.9));
+    padding: 15px 20px;
+    font-size: 1rem;
+    font-family: 'Segoe UI', sans-serif;
+    color: #FFFFFF;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.input-area input::placeholder {
+    color: rgba(184, 197, 214, 0.6);
+    font-style: italic;
+}
+
+.input-area input:focus {
+    border-color: #00D4FF;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4), 0 4px 15px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, rgba(26, 35, 50, 0.9), rgba(11, 20, 38, 0.95));
+}
+
+.input-area button {
+    background: linear-gradient(45deg, #00D4FF, #00FFFF);
+    color: #0B1426;
+    border: none;
+    border-radius: 15px;
+    padding: 15px 25px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.input-area button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.input-area button:hover {
+    background: linear-gradient(45deg, #00FFFF, #00D4FF);
+    box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.input-area button:hover::before {
+    left: 100%;
+}
+
+.input-area button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(0, 212, 255, 0.4);
+}
+
+.input-area button:disabled {
+    background: linear-gradient(45deg, rgba(116, 129, 141, 0.5), rgba(74, 85, 104, 0.6));
+    color: rgba(184, 197, 214, 0.6);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.volver-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(45deg, #FF6B35, #FF8E53);
+    color: #FFFFFF;
+    padding: 12px 25px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    z-index: 1001;
+    box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.volver-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.volver-btn:hover {
+    background: linear-gradient(45deg, #FF8E53, #FFB366);
+    box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6);
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.volver-btn:hover::before {
+    left: 100%;
+}
+
+.volver-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(255, 107, 53, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .chat-root {
+        padding: 60px 15px 15px;
+    }
+    
+    .chat-container {
+        width: 95%;
+        height: 85vh;
+    }
+    
+    .chat-header {
+        padding: 15px;
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+    }
+    
+    .message-area {
+        padding: 15px;
+        gap: 12px;
+    }
+    
+    .message-bubble {
+        max-width: 85%;
+        padding: 12px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .sender-name {
+        font-size: 0.8rem;
+    }
+    
+    .message-info {
+        font-size: 0.65rem;
+    }
+    
+    .input-area {
+        padding: 15px;
+        gap: 12px;
+    }
+    
+    .input-area input {
+        padding: 12px 15px;
+        font-size: 0.95rem;
+    }
+    
+    .input-area button {
+        padding: 12px 20px;
+        font-size: 0.85rem;
+    }
+    
+    .volver-btn {
+        top: 15px;
+        right: 15px;
+        padding: 10px 20px;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .chat-container {
+        width: 98%;
+        height: 90vh;
+    }
+    
+    .chat-header {
+        font-size: 1rem;
+        padding: 12px;
+    }
+    
+    .message-bubble {
+        max-width: 90%;
+        padding: 10px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .input-area {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .input-area button {
+        width: 100%;
+        padding: 12px;
+    }
+    
+    .volver-btn {
+        padding: 8px 16px;
+        font-size: 0.75rem;
+    }
+}
+
+/* Animaciones adicionales para efectos futuristas */
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.message-bubble {
+    animation: messageAppear 0.4s ease-out;
+}
+
+/* Efecto de typing indicator (opcional para futuras mejoras) */
+@keyframes typingPulse {
+    0%, 60%, 100% { opacity: 0.4; }
+    30% { opacity: 1; }
+}
+
+.typing-indicator {
+    display: inline-block;
+    animation: typingPulse 1.4s infinite;
+}

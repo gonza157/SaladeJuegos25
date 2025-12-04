@@ -1,0 +1,51 @@
+<div class="fondo">
+   
+
+    <div class="btn-volver-container">
+      <app-btn-volver></app-btn-volver>
+    </div>
+ <div *ngIf="teclasBloqueadas" class="ahorcado-overlay-bloqueo"></div>
+    <h1 style="color:rgb(255, 251, 4); text-align:center">Preguntados Harry Potter</h1>
+
+    <div *ngIf="mostrarFin; else juegoNormal" class="preguntados-fin">
+      <h2 style="color:rgb(255, 251, 4); text-align:center; width: 100%;">Fin del Juego <br>Tu puntaje final es : {{puntos}}</h2>
+      <div style="display: flex; justify-content: center; width: 100%; margin-top: 16px;">
+        <button class="btn btn-danger" role="button" style="width: 200px;" (click)="reiniciar2()">Reiniciar</button>
+      </div>
+    </div>
+    <ng-template #juegoNormal>
+      <div class="form">
+        <div *ngIf="!cargo || vidas==0" style="padding: 12%;">
+          <button *ngIf="!showSpinner" class="NuevoJuegobtn" (click)="cargarPersonaje()">Nuevo Juego</button>
+          <span class="loader" *ngIf="showSpinner" style="text-align: center;"></span>
+        </div>
+        <div *ngIf="cargo && vidas>0">
+              <h3 style="color:rgb(255, 251, 4); text-align:center; margin-bottom: 24px;">¿Quién es este personaje?</h3>
+
+          <div class="preguntados-flex-row">
+            <div class="preguntados-info-col">
+              <h2 style="color:rgb(255, 251, 4); ">Intentos: {{intentos}}/5</h2>
+              <h2 style="color:rgb(255, 251, 4); ">
+                Puntaje: {{puntos}}
+              </h2>
+            </div>
+            <div class="preguntados-img-col">
+              <img [src]="personaje.image" alt="Personaje Harry Potter" style="border-radius: 8px; border: white 2px solid; width: 325px; max-height: 325px; object-fit: contain;">
+            </div>
+            <div class="preguntados-opciones-col">
+              <div *ngFor="let op of opciones; let i = index" class="preguntados-opcion-item">
+                <input type="radio" name="op" [id]="'op'+i" [value]="op" [(ngModel)]="eleccion" (change)="verificar()">
+                <label [for]="'op'+i">{{op}}</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="preguntados-botones-row">
+
+          </div>
+        </div>
+      </div>
+    </ng-template>
+     
+    <div id="snackbar">{{Mensaje}}</div>
+      </div>

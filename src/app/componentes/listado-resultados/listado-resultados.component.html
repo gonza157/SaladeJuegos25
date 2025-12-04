@@ -1,0 +1,40 @@
+<a routerLink="/juegos" class="volver-btn">
+    ← Volver
+</a>
+
+<div class="listado-root">
+    <div class="listado-container">
+        <h1 class="listado-titulo">
+            🏆 Listado de Resultados
+        </h1>
+
+        <div class="tabla-container">
+            <table class="resultados-tabla" *ngIf="resultados.length > 0">
+                <thead>
+                    <tr>
+                        <th>👤 USUARIO</th>
+                        <th>🎮 JUEGO</th>
+                        <th>📅 FECHA</th>
+                        <th>⚡ PUNTOS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let resultado of resultados; let i = index" 
+                        [class.fila-par]="i % 2 === 0" 
+                        [class.fila-impar]="i % 2 === 1">
+                        <td class="usuario-cell">{{ resultado.usuario }}</td>
+                        <td class="juego-cell">{{ resultado.juego }}</td>
+                        <td class="fecha-cell">{{ resultado.fecha?.toDate() | date: 'dd-MM-yyyy' }}</td>
+                        <td class="puntos-cell">{{ resultado.puntos }}</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div *ngIf="resultados.length === 0" class="no-resultados">
+                <div class="loading-spinner"></div>
+                <p>🔮 Sincronizando Base de Datos Cuántica...</p>
+                <p class="loading-subtitle">Compilando resultados de la matrix</p>
+            </div>
+        </div>
+    </div>
+</div>

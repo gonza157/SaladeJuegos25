@@ -1,0 +1,264 @@
+/* CyberGameHub - About Me Section */
+.fondo {
+    position: fixed;
+    top: 15vh;
+    left: 0;
+    background: linear-gradient(135deg, 
+        var(--dark-space, #040B14) 0%, 
+        var(--secondary-dark, #0B1426) 50%, 
+        var(--medium-dark, #1A2332) 100%);
+    width: 100%;
+    height: calc(100vh - 22vh);
+    overflow-y: auto;
+    
+    /* Cyber grid background */
+    background-image: 
+        linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    
+    /* Cyber glow effects */
+    box-shadow: inset 0 0 50px rgba(0, 212, 255, 0.1);
+}
+
+.aboutus-section {
+    padding: 30px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* Cyber Title */
+.aboutus-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.2;
+    margin: 0 0 30px;
+    padding: 0 0 15px;
+    position: relative;
+    text-transform: uppercase;
+    color: var(--text-light, #FFFFFF);
+    text-align: center;
+    text-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+}
+
+.aboutus-title::after {
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--primary-cyber, #00D4FF) 25%, 
+        var(--accent-cyan, #00FFFF) 50%, 
+        var(--primary-cyber, #00D4FF) 75%, 
+        transparent 100%);
+    bottom: 0;
+    content: "";
+    height: 3px;
+    left: 50%;
+    position: absolute;
+    width: 80%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+}
+/* Cyber Text Styles */
+.aboutus-text {
+    color: var(--text-secondary, #B8C5D6);
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(14px, 2vw, 18px);
+    line-height: 1.8;
+    margin: 0 0 25px;
+    padding: 0 20px;
+    text-align: justify;
+    opacity: 0.9;
+}
+
+/* Cyber Image Container */
+.aboutus-banner {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.imagenDeQuienSoy {
+    border: 3px solid var(--primary-cyber, #00D4FF);
+    border-radius: 12px;
+    box-shadow: 
+        0 0 30px rgba(0, 212, 255, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    max-width: 100%;
+    height: auto;
+    backdrop-filter: blur(2px);
+}
+
+.imagenDeQuienSoy:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 0 40px rgba(0, 212, 255, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Cyber Link Button */
+.aboutus-more {
+    border: 2px solid var(--primary-cyber, #00D4FF);
+    border-radius: 25px;
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--primary-cyber, #00D4FF);
+    display: inline-block;
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 10px 25px;
+    text-transform: uppercase;
+    text-decoration: none;
+    margin-left: 20%;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.aboutus-more:hover {
+    background: var(--primary-cyber, #00D4FF);
+    color: var(--secondary-dark, #0B1426);
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(0, 212, 255, 0.8);
+}
+/* Cyber Feature Section */
+.feature {
+    padding: 30px 20px;
+    margin: 0 auto;
+    max-width: 90%;
+}
+
+.feature-box {
+    background: rgba(26, 35, 50, 0.6);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.feature-box:hover {
+    border-color: var(--primary-cyber, #00D4FF);
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+    transform: translateY(-3px);
+}
+
+.feature .feature-box .iconset {
+    background: linear-gradient(45deg, 
+        var(--primary-cyber, #00D4FF), 
+        var(--accent-cyan, #00FFFF));
+    float: left;
+    position: relative;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+.feature .feature-box .feature-content {
+    overflow: hidden;
+    padding-left: 10px;
+}
+
+.feature .feature-box .feature-content h4 {
+    color: var(--text-light, #FFFFFF);
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(16px, 2.5vw, 20px);
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1.4;
+    margin: 0 0 10px;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+    text-transform: uppercase;
+}
+
+.feature .feature-box .feature-content p {
+    color: var(--accent-cyan, #00FFFF);
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(14px, 1.8vw, 16px);
+    line-height: 1.6;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Cyber Icon */
+.icon {
+    color: var(--secondary-dark, #0B1426);
+    font-size: 28px;
+    line-height: 1;
+    text-shadow: none;
+    border: none;
+    background: none;
+    border-radius: 0;
+    width: auto;
+    height: auto;
+    padding: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .aboutus-section {
+        padding: 20px 10px;
+    }
+    
+    .aboutus-text {
+        padding: 0 10px;
+        font-size: 14px;
+    }
+    
+    .aboutus-more {
+        margin-left: 10%;
+        padding: 8px 20px;
+        font-size: 11px;
+    }
+    
+    .feature {
+        padding: 20px 10px;
+        max-width: 100%;
+    }
+    
+    .feature-box {
+        padding: 15px;
+    }
+    
+    .feature .feature-box .iconset {
+        width: 50px;
+        height: 50px;
+        margin-right: 15px;
+    }
+    
+    .icon {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .feature .feature-box .iconset {
+        float: none;
+        margin: 0 auto 15px;
+        display: block;
+    }
+    
+    .feature .feature-box .feature-content {
+        float: none;
+        width: 100%;
+        text-align: center;
+        padding-left: 0;
+    }
+    
+    .feature-box {
+        text-align: center;
+    }
+}

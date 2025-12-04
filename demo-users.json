@@ -1,0 +1,20 @@
+[
+  {
+    "localId": "admin001",
+    "email": "admin@admin.com",
+    "emailVerified": true,
+    "passwordHash": "111111",
+    "salt": "",
+    "displayName": "Admin CyberGameHub",
+    "customClaims": "{\"role\":\"admin\"}"
+  },
+  {
+    "localId": "user001", 
+    "email": "usuario@usuario.com",
+    "emailVerified": true,
+    "passwordHash": "222222",
+    "salt": "",
+    "displayName": "Usuario Demo",
+    "customClaims": "{\"role\":\"user\"}"
+  }
+]

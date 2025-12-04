@@ -1,0 +1,127 @@
+<div class="cyber-games-arena">
+  <!-- Cyber Background Elements -->
+  <div class="cyber-grid-background"></div>
+  
+  <!-- Header Section -->
+  <div class="games-header-cyber">
+    <div class="header-content">
+      <h1 class="arena-title">🎮 CYBER GAMING ARENA</h1>
+      <p class="arena-subtitle">Selecciona tu misión neural y demuestra tus habilidades</p>
+      <div class="neural-scanner"></div>
+    </div>
+  </div>
+
+  <!-- Games Grid -->
+  <div class="games-grid-container">
+    
+    <!-- Ahorcado Game -->
+    <div class="cyber-game-card" (click)="Juego('ahorcado')">
+      <div class="card-glow-border"></div>
+      <div class="game-icon-container">
+        <div class="game-icon">🎯</div>
+        <div class="neural-pulse"></div>
+      </div>
+      <div class="game-info">
+        <h3 class="game-title">NEURAL HANGMAN</h3>
+        <p class="game-description">
+          Desafía a la IA en un duelo de palabras. Descifra el código antes de que el sistema te elimine.
+        </p>
+        <div class="game-stats">
+          <span class="stat">🧠 LÓGICA</span>
+          <span class="stat">⚡ REFLEJOS</span>
+        </div>
+      </div>
+      <div class="play-button-cyber">
+        <span class="btn-text">▶ EJECUTAR</span>
+        <div class="btn-energy"></div>
+      </div>
+    </div>
+
+    <!-- Carrera de Clickeo -->
+    <div class="cyber-game-card" (click)="Juego('adivinaNumero')">
+      <div class="card-glow-border secondary"></div>
+      <div class="game-icon-container">
+        <div class="game-icon">⚡</div>
+        <div class="neural-pulse secondary"></div>
+      </div>
+      <div class="game-info">
+        <h3 class="game-title">SPEED PROTOCOL</h3>
+        <p class="game-description">
+          Programa de entrenamiento para mejorar la velocidad de respuesta neural y coordinación digital.
+        </p>
+        <div class="game-stats">
+          <span class="stat">🚀 VELOCIDAD</span>
+          <span class="stat">🎯 PRECISIÓN</span>
+        </div>
+      </div>
+      <div class="play-button-cyber">
+        <span class="btn-text">▶ EJECUTAR</span>
+        <div class="btn-energy"></div>
+      </div>
+    </div>
+
+    <!-- Harry Potter Quiz -->
+    <div class="cyber-game-card" (click)="Juego('preguntados')">
+      <div class="card-glow-border tertiary"></div>
+      <div class="game-icon-container">
+        <div class="game-icon">🧙‍♂️</div>
+        <div class="neural-pulse tertiary"></div>
+      </div>
+      <div class="game-info">
+        <h3 class="game-title">MAGIC DATABASE</h3>
+        <p class="game-description">
+          Accede a la base de datos mágica de Hogwarts. ¿Tienes el conocimiento para ser un verdadero mago?
+        </p>
+        <div class="game-stats">
+          <span class="stat">🔮 SABIDURÍA</span>
+          <span class="stat">✨ MAGIA</span>
+        </div>
+      </div>
+      <div class="play-button-cyber">
+        <span class="btn-text">▶ EJECUTAR</span>
+        <div class="btn-energy"></div>
+      </div>
+    </div>
+
+    <!-- Mayor o Menor -->
+    <div class="cyber-game-card" (click)="Juego('mayorMenor')">
+      <div class="card-glow-border quaternary"></div>
+      <div class="game-icon-container">
+        <div class="game-icon">🃏</div>
+        <div class="neural-pulse quaternary"></div>
+      </div>
+      <div class="game-info">
+        <h3 class="game-title">CARD PREDICTOR</h3>
+        <p class="game-description">
+          Algoritmo de predicción basado en patrones. ¿Podrás superar las probabilidades del sistema?
+        </p>
+        <div class="game-stats">
+          <span class="stat">🎰 INTUICIÓN</span>
+          <span class="stat">📊 ANÁLISIS</span>
+        </div>
+      </div>
+      <div class="play-button-cyber">
+        <span class="btn-text">▶ EJECUTAR</span>
+        <div class="btn-energy"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- System Status -->
+  <div class="system-status">
+    <div class="status-item">
+      <span class="status-label">JUGADORES CONECTADOS</span>
+      <span class="status-value">∞</span>
+    </div>
+    <div class="status-item">
+      <span class="status-label">SISTEMA</span>
+      <span class="status-value online">ONLINE</span>
+    </div>
+    <div class="status-item">
+      <span class="status-label">NIVEL DE SEGURIDAD</span>
+      <span class="status-value">MÁXIMO</span>
+    </div>
+  </div>
+
+</div>

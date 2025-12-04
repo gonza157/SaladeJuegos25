@@ -1,0 +1,366 @@
+/* CyberGameHub Home - Futuristic Styles */
+
+/* Main Background Container */
+.cyber-background {
+    position: relative;
+    min-height: 100vh;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(0, 255, 255, 0.10) 0%, transparent 50%),
+        linear-gradient(135deg, 
+            var(--dark-space, #040B14) 0%, 
+            var(--secondary-dark, #0B1426) 50%, 
+            var(--medium-dark, #1A2332) 100%);
+    padding: 100px 20px 60px;
+    overflow: hidden;
+}
+
+/* Optimized Background Particles */
+.cyber-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(1px 1px at 40px 60px, #00D4FF, transparent),
+        radial-gradient(1px 1px at 90px 40px, #00FFFF, transparent);
+    background-repeat: repeat;
+    background-size: 300px 200px;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* Grid Lines Effect */
+.cyber-grid-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* Grid Container */
+.cyber-grid-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.cyber-grid-row {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: stretch;
+    margin-bottom: 60px;
+}
+
+/* Card Containers */
+.cyber-card-container {
+    flex: 1;
+    max-width: 500px;
+    display: flex;
+}
+
+/* Main Game Cards */
+.cyber-game-card, .cyber-data-card {
+    width: 100%;
+    background: rgba(26, 35, 50, 0.8);
+    backdrop-filter: blur(15px);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(0, 212, 255, 0.2);
+}
+
+.cyber-game-card {
+    border-image: linear-gradient(135deg, var(--primary-cyber, #00D4FF), var(--accent-cyan, #00FFFF)) 1;
+}
+
+.cyber-data-card {
+    border-image: linear-gradient(135deg, var(--accent-cyan, #00FFFF), var(--primary-cyber, #00D4FF)) 1;
+}
+
+/* Card Glow Effects */
+.card-glow-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        rgba(0, 212, 255, 0.1) 0%, 
+        rgba(0, 255, 255, 0.05) 50%, 
+        transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    border-radius: 16px;
+}
+
+.card-glow-effect.secondary {
+    background: linear-gradient(135deg, 
+        rgba(0, 255, 255, 0.1) 0%, 
+        rgba(0, 212, 255, 0.05) 50%, 
+        transparent 100%);
+}
+
+.cyber-game-card:hover .card-glow-effect,
+.cyber-data-card:hover .card-glow-effect {
+    opacity: 1;
+}
+
+.cyber-game-card:hover,
+.cyber-data-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(0, 212, 255, 0.3),
+        inset 0 1px 0 rgba(0, 212, 255, 0.4);
+}
+
+/* Cyber Icons */
+.cyber-icon {
+    margin-bottom: 25px;
+}
+
+.icon-symbol {
+    font-size: clamp(50px, 8vw, 80px);
+    display: block;
+    filter: drop-shadow(0 0 15px var(--primary-cyber, #00D4FF));
+}
+
+/* Card Typography */
+.cyber-card-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(20px, 4vw, 32px);
+    font-weight: 900;
+    color: var(--text-light, #FFFFFF);
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: clamp(1px, 0.3vw, 2px);
+    line-height: 1.2;
+}
+
+.cyber-card-description {
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(14px, 2vw, 16px);
+    line-height: 1.6;
+    color: var(--text-light, #FFFFFF);
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+/* Futuristic Buttons */
+.btn-cyber-primary, .btn-cyber-secondary {
+    display: inline-block;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.btn-cyber-primary {
+    background: linear-gradient(45deg, var(--primary-cyber, #00D4FF), var(--accent-cyan, #00FFFF));
+    color: var(--secondary-dark, #0B1426);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+.btn-cyber-secondary {
+    background: linear-gradient(45deg, var(--accent-cyan, #00FFFF), var(--primary-cyber, #00D4FF));
+    color: var(--secondary-dark, #0B1426);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+.btn-text {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-glow {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-cyber-primary:hover,
+.btn-cyber-secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.8);
+}
+
+.btn-cyber-primary:hover .btn-glow,
+.btn-cyber-secondary:hover .btn-glow {
+    left: 100%;
+}
+
+/* Features Section */
+.cyber-features-section {
+    margin-top: 80px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: rgba(11, 20, 38, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 12px;
+    padding: 25px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    border-color: var(--primary-cyber, #00D4FF);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px var(--accent-cyan, #00FFFF));
+}
+
+.feature-card h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 18px;
+    color: var(--primary-cyber, #00D4FF);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.feature-card p {
+    font-size: 14px;
+    color: var(--text-light, #FFFFFF);
+    opacity: 0.8;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .cyber-background {
+        padding: 90px 20px 50px;
+    }
+    
+    .cyber-grid-row {
+        gap: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .cyber-background {
+        padding: 80px 15px 40px;
+    }
+    
+    .cyber-grid-row {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .cyber-card-title {
+        font-size: clamp(18px, 5vw, 24px);
+        margin-bottom: 15px;
+    }
+    
+    .cyber-card-description {
+        font-size: clamp(12px, 3vw, 14px);
+        margin-bottom: 20px;
+    }
+    
+    .icon-symbol {
+        font-size: clamp(40px, 10vw, 60px);
+    }
+    
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .btn-cyber-primary, .btn-cyber-secondary {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cyber-background {
+        padding: 70px 10px 30px;
+    }
+    
+    .cyber-card-title {
+        font-size: 16px;
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+    }
+    
+    .cyber-card-description {
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+    
+    .icon-symbol {
+        font-size: 35px;
+    }
+    
+    .btn-cyber-primary, .btn-cyber-secondary {
+        padding: 10px 15px;
+        font-size: 12px;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .feature-icon {
+        font-size: 25px;
+    }
+    
+    .feature-card h3 {
+        font-size: 14px;
+    }
+    
+    .feature-card p {
+        font-size: 11px;
+    }
+}
+
+/* Legacy Cleanup */
+body {
+    background: none !important;
+}
+

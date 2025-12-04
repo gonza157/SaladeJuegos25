@@ -1,0 +1,37 @@
+<div class="admin-root">
+  <a routerLink="/juegos" class="volver-btn">Volver</a>
+  <h1>Respuestas de Encuestas</h1>
+  <div *ngIf="encuestas.length === 0">No hay encuestas aún.</div>
+  <div class="encuestas-list" *ngIf="encuestas.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Usuario</th>
+          <th>Nombre</th>
+          <th>Edad</th>
+          <th>Teléfono</th>
+          <th>Juego Favorito</th>
+          <th>Generos</th>
+          <th>Frecuencia</th>
+          <th>Satisfacción</th>
+          <th>Comentarios</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of encuestas">
+          <td>{{ e.usuario }}</td>
+          <td>{{ e.nombre }}</td>
+          <td>{{ e.edad }}</td>
+          <td>{{ e.telefono }}</td>
+          <td>{{ e.juegoFavorito }}</td>
+          <td>{{ e.generosPreferidos?.join(', ') }}</td>
+          <td>{{ e.frecuencia }}</td>
+          <td>{{ e.satisfaccion }}</td>
+          <td>{{ e.comentarios }}</td>
+          <td>{{ e.fechaCreacion?.toDate ? (e.fechaCreacion.toDate() | date:'dd/MM/yyyy HH:mm') : (e.fechaCreacion | date:'dd/MM/yyyy HH:mm') }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+<div class="cyber-aim-arena">
+  <!-- Cyber Background -->
+  <div class="cyber-grid-background-aim"></div>
+  
+  <!-- Header Section -->
+  <div class="aim-header-cyber">
+    <div class="header-content">
+      <h1 class="aim-title">CYBER AIM PROTOCOL</h1>
+      <p class="aim-subtitle">ENTRENAMIENTO DE PRECISIÓN NEURAL</p>
+    </div>
+  </div>
+
+  <!-- Game Stats Panel -->
+  <div class="stats-panel-cyber">
+    <div class="stat-item">
+      <span class="stat-label">PUNTOS:</span>
+      <span class="stat-value">{{ this.score }}</span>
+    </div>
+    <div class="stat-item" *ngIf="gameStarted">
+      <span class="stat-label">TIEMPO:</span>
+      <span class="stat-value">{{ remainingTime }}s</span>
+    </div>
+  </div>
+
+  <!-- Main Game Area -->
+  <div class="cyber-training-zone" (click)="missTarget()">
+    <!-- Start Button -->
+    <div class="start-overlay" *ngIf="!gameStarted">
+      <button class="btn-cyber-start" (click)="startGame()">
+        <span class="btn-icon">🎯</span>
+        <span class="btn-text">INICIAR PROTOCOLO</span>
+      </button>
+    </div>
+
+    <!-- Game Area -->
+    <div class="target-zone" *ngIf="gameStarted">
+      <div class="cyber-target" 
+           *ngFor="let target of targets" 
+           [ngStyle]="target.style" 
+           (click)="hitTarget(target); $event.stopPropagation()">
+        <div class="target-center"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div class="cyber-overlay-modal" *ngIf="flagGame">
+    <div class="cyber-modal-card">
+      <div class="modal-header-cyber">
+        <span class="modal-title">PROTOCOLO COMPLETADO</span>
+        <button class="close-btn-cyber" (click)="closeSuccessAlert()">×</button>
+      </div>
+      <div class="modal-body-cyber">
+        <div class="score-display">
+          <span class="score-label">PRECISIÓN FINAL:</span>
+          <span class="score-number">{{ score }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
