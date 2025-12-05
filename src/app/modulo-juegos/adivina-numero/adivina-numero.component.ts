@@ -100,23 +100,34 @@ export class AdivinaNumeroComponent implements OnInit {
   }
 
   async closeSuccessAlert() {
+    // Verificar si hay usuario logueado
+    const usuario = sessionStorage.getItem('user');
+    
+    if (!usuario) {
+      console.error('❌ No hay usuario logueado!');
+      alert('Error: No hay usuario logueado');
+      this.flagGame = false;
+      return;
+    }
+    
     // Guardar resultado en Firebase
     try {
-      const usuario = JSON.parse(sessionStorage.getItem("usuario")!);
-      const fecha = new Date().toLocaleDateString();
+      const fecha = new Date();
       
       const resultado = {
         usuario: usuario,
         fecha: fecha,
         puntos: this.score,
-        juego: 'Cyber Aim Trainer'
+        juego: 'Puntería'
       };
 
       const col = collection(this.firestore, 'listaResultado');
-      await addDoc(col, resultado);
-      console.log('Resultado guardado correctamente');
+      const docRef = await addDoc(col, resultado);
+      console.log('✅ Resultado guardado correctamente con ID:', docRef.id);
+      
     } catch (error) {
-      console.error('Error al guardar resultado:', error);
+      console.error('❌ Error al guardar resultado:', error);
+      alert('Error al guardar resultado: ' + error);
     }
     
     this.flagGame = false;

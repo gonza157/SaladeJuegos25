@@ -5,7 +5,7 @@
 <div class="encuesta-root">
     <div class="encuesta-container">
         <div class="encuesta-header">
-            � Encuesta de Satisfacción - CyberGameHub
+            📋 Encuesta de Satisfacción - Sala de Juegos
         </div>
 
         <div class="encuesta-content">
@@ -49,8 +49,8 @@
                                         (click)="seleccionarJuego('Mayor o Menor')">🃏 Mayor o Menor</button>
                                 <button type="button" [class.selected]="formularioEncuesta.get('juegoFavorito')?.value === 'Preguntados'"
                                         (click)="seleccionarJuego('Preguntados')">🧠 Preguntados</button>
-                                <button type="button" [class.selected]="formularioEncuesta.get('juegoFavorito')?.value === 'Carrera de Clickeo'"
-                                        (click)="seleccionarJuego('Carrera de Clickeo')">⚡ Carrera de Clickeo</button>
+                                <button type="button" [class.selected]="formularioEncuesta.get('juegoFavorito')?.value === 'Puntería'"
+                                        (click)="seleccionarJuego('Puntería')">⚡ Puntería</button>
                             </div>
                         </div>
                     </div>
@@ -116,7 +116,7 @@
                         </div>
                         
                         <div class="form-group">
-                            <label for="frecuencia">📊 ¿Con qué frecuencia juegas en CyberGameHub?</label>
+                            <label for="frecuencia">📊 ¿Con qué frecuencia juegas en Sala de Juegos?</label>
                             <select id="frecuencia" formControlName="frecuencia" class="custom-select">
                                 <option value="" disabled>⚡ Selecciona tu frecuencia de juego</option>
                                 <option value="Diariamente">🌟 Diariamente</option>

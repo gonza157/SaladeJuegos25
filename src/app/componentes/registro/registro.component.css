@@ -1,4 +1,4 @@
-/* CyberGameHub - Registration Terminal Styles (Optimized) */
+/* Sala de Juegos - Registration Terminal Styles (Optimized) */
 
 /* Main Registration Arena */
 .cyber-registration-arena {
@@ -334,16 +334,52 @@
     font-weight: 600;
     box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
     opacity: 0;
-    transition: all 0.3s ease;
+    transform: translateX(-50%) translateY(20px);
+    transition: all 0.4s ease;
     z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 280px;
+    max-width: 400px;
 }
 
 .cyber-notification.show {
     opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 
 .notification-icon {
-    margin-right: 8px;
+    margin-right: 4px;
+    font-size: 16px;
+}
+
+.notification-text {
+    flex: 1;
+    line-height: 1.4;
+}
+
+.notification-close {
+    background: none;
+    border: none;
+    color: var(--secondary-dark, #0B1426);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.notification-close:hover {
+    background: rgba(11, 20, 38, 0.2);
+    transform: scale(1.1);
 }
 
 /* Responsive Design */

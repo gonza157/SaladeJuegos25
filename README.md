@@ -1,4 +1,14 @@
-# salajuegos25
+# Sala de Juegos
+
+Una plataforma de juegos interactiva desarrollada con Angular 17 y Firebase. Este proyecto combina gaming y tecnología para crear experiencias interactivas únicas con un estilo cyberpunk futurista.
+
+## Características
+
+- **Múltiples Juegos**: Puntería, Mayor/Menor, Ahorcado, Preguntados
+- **Autenticación**: Sistema de registro y login con Firebase Auth
+- **Base de Datos**: Firestore para almacenamiento de usuarios y resultados
+- **Responsive Design**: Interfaz adaptativa con estilos cyberpunk
+- **Encuestas**: Sistema de encuestas para feedback de usuarios
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.3.
 

@@ -1,118 +1,13 @@
-.form {
-  
-    text-align: center;
-    margin: 0 auto;
-    background-position: center;
-    width: 100%;
-  
-  }
+/* CYBER PREGUNTADOS STYLES - OPTIMIZED */
 
-  img{
-      border-radius: 8px;
-      border : white 2px solid;
-      max-width: 100%;
-      height: auto;
-      width: 17%;
-      max-height: 17%;
-      object-fit: cover;
-  }
-  
-  input [type="radio"]{
-      padding: 5px 15px;
-      background: #FF4136;
-      border-radius: 2px;
-      color: #fff
-  }
-  
-  h1{
-      color: yellow;
-      text-underline-position: above;
-  }
-  
-  label{
-     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-     font-size: 25px;
-  }
-  
-  button {
-      color: white;
-      padding: 14px 20px;
-      margin: 8px auto;
-      border: none;
-      cursor: pointer;
-      width: 50%;
-      min-width: 200px;
-      max-width: 400px;
-      display: block;
-  }
-  
-  button:hover {
-      opacity: 0.8;
-  }
-  
-  .Verificarbtn {
-      padding: 14px 20px;
-      margin: 8px auto;
-      border: none;
-      cursor: pointer;
-      border-radius: 40px;
-      border: white 4px solid;
-      width: 50%;
-      min-width: 200px;
-      max-width: 400px;
-      background-color: green;
-      display: block;
-  }
-  .NuevoJuegobtn {
-      padding: 14px 20px;
-      margin: 8px auto;
-      border: none;
-      cursor: pointer;
-      border-radius: 40px;
-      border: white 4px solid;
-      width: 50%;
-      min-width: 200px;
-      max-width: 400px;
-      background-color: orange;
-      display: block;
-  }
-  
-  #snackbar {
-      visibility: hidden;
-      min-width: 250px;
-      margin-left: -125px;
-     margin-bottom: 100px;
-      color: #fff;
-      text-align: center;
-      border-radius: 2px;
-      padding: 16px;
-      position: fixed;
-      z-index: 1;
-      left: 50%;
-      bottom: 30px;
-      font-size: 17px;
-  }
-  #snackbar.Ganador {
-      background-color: #059F2F;
-  }
-  #snackbar.Perdedor {
-      background-color: #FF0000;
-  }
-  #snackbar.show {
-      visibility: visible;
-      -webkit-animation: fadein 1.5s, fadeout 1.5s 2.5s;
-      animation: fadein 1.5s, fadeout 1.5s 2.5s;
-  }
-
+/* Arena principal */
 .fondo {
   position: fixed;
   top: 15vh;
   left: 0;
-  background: url("/assets/imagenes/slider-bg-2.jpg");
-  background-size: cover;
-  background-position: center;
   width: 100%;
   height: calc(100vh - 22vh);
+  background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0a0a0f 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -124,6 +19,22 @@
   position: relative;
 }
 
+/* Efectos de fondo simples */
+.fondo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(0, 212, 255, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Container del botón volver */
 .btn-volver-container {
   position: absolute;
   top: 20px;
@@ -136,177 +47,340 @@
   display: inline-block;
 }
 
-.btn-volver-container app-btn-volver:hover {
-  background-color: #e03a2b;
+/* Overlay de bloqueo */
+.ahorcado-overlay-bloqueo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-  .Verificarbtn2 {
-    padding: 14px 20px;
-    margin: 8px 0;
-    border: none;
-    cursor: pointer;
-    border-radius: 40px;
-    border: white 4px solid;
-    width: 50%;
-    background-color: rgb(0, 0, 95);
+/* Títulos cyberpunk simplificados */
+h1 {
+  font-family: 'Orbitron', monospace !important;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #00FFFF !important;
+  text-align: center !important;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin: 20px 0;
+  text-shadow: 0 0 10px #00FFFF;
 }
 
+h2 {
+  font-family: 'Orbitron', monospace !important;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #00D4FF !important;
+  text-align: center !important;
+  margin: 15px 0;
+}
 
+h3 {
+  font-family: 'Orbitron', monospace !important;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #00FFFF !important;
+  text-align: center !important;
+  margin: 20px 0;
+  text-shadow: 0 0 10px #00FFFF;
+}
 
-.loader {
-    width: 100%;
-    height: 10px;
-    display: inline-block;
-    position: relative;
-    background: rgba(255, 255, 255, 0.15);
-    overflow: hidden;
-    margin-top: 37px;
-  }
-  .loader::after {
-    content: '';
-    width: 300px;
-    height: 30px;
-    background: #FFF;
-    position: absolute;
-    top: 0;
-    left: 0;
-    box-sizing: border-box;
-    animation: animloader 2s linear infinite;
-  }
-  
-  @keyframes animloader {
-    0% {
-      left: 0;
-      transform: translateX(-100%);
-    }
-    100% {
-      left: 100%;
-      transform: translateX(0%);
-    }
-  }
+/* Container principal del juego */
+.form {
+  text-align: center;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+}
 
-/* Layout principal para imagen, info y opciones */
+/* Pantalla de fin de juego */
+.preguntados-fin {
+  background: rgba(0, 20, 40, 0.9);
+  border: 2px solid #00FFFF;
+  border-radius: 15px;
+  padding: 40px;
+  margin: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+/* Layout principal */
 .preguntados-flex-row {
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: flex-start;
-  gap: 32px;
-  margin-top: 32px;
+  gap: 40px;
+  margin-top: 30px;
+  position: relative;
+  z-index: 10;
 }
 
+/* Panel de información */
 .preguntados-info-col {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   justify-content: flex-start;
-  min-width: 180px;
-  margin-right: 16px;
-  margin-top:8%
+  min-width: 200px;
+  background: rgba(0, 30, 60, 0.8);
+  border: 2px solid #00D4FF;
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 8%;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
 }
 
+.preguntados-info-col h2 {
+  margin: 10px 0;
+  font-size: 1.2rem;
+  color: #00FFFF !important;
+  text-shadow: 0 0 10px #00FFFF;
+}
+
+/* Columna de imagen */
 .preguntados-img-col {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
+  position: relative;
 }
 
-/* Ajuste para que la imagen se vea completa y centrada */
 .preguntados-img-col img {
-  width: 325px;
-  height: 325px;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  object-position: center;
-  border-radius: 8px;
-  border: white 2px solid;
-  background: #232526;
+  width: 325px !important;
+  height: 325px !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 15px !important;
+  border: 3px solid #00FFFF !important;
+  background: rgba(0, 20, 40, 0.9) !important;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.4) !important;
+  position: relative;
+  z-index: 1;
 }
 
+/* Columna de opciones */
 .preguntados-opciones-col {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
-  margin-left: 32px;
+  margin-left: 20px;
   margin-top: 60px;
 }
 
-.preguntados-botones-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 0;
-  margin-top: 32px;
-}
-
-.Verificarbtn, .Verificarbtn2 {
-  margin: 0;
- 
-}
-
-
-
-.preguntados-opciones-col label {
-  display: inline-block;
-  background: linear-gradient(90deg, #232526 0%, #414345 100%);
-  color: #aaffc3;
-  font-size: 1.2rem;
-  font-weight: 600;
-  border-radius: 24px;
-  padding: 10px 28px;
-  margin: 8px 0 8px 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
-  transition: background 0.3s, color 0.3s, transform 0.2s;
-  cursor: pointer;
-  border: 2px solid transparent;
+.preguntados-opcion-item {
+  margin: 8px 0;
+  position: relative;
 }
 
 .preguntados-opciones-col input[type="radio"] {
   display: none;
 }
 
+.preguntados-opciones-col label {
+  display: inline-block;
+  background: rgba(0, 30, 60, 0.8);
+  color: #00FFFF;
+  font-family: 'Orbitron', monospace;
+  font-size: 1.1rem;
+  font-weight: 500;
+  border: 2px solid #00D4FF;
+  border-radius: 25px;
+  padding: 15px 30px;
+  margin: 0 0 0 8px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.preguntados-opciones-col label:hover {
+  background: rgba(0, 40, 80, 0.9);
+  border-color: #00FFFF;
+  transform: translateX(5px) scale(1.02);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+  text-shadow: 0 0 5px #00FFFF;
+}
+
 .preguntados-opciones-col input[type="radio"]:checked + label {
-  background: linear-gradient(90deg, #00e676 0%, #1de9b6 100%);
-  color: #232526;
-  border: 2px solid #00e676;
+  background: rgba(0, 255, 255, 0.2);
+  border-color: #00FFFF;
+  color: #FFFFFF;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+  text-shadow: 0 0 10px #00FFFF;
   transform: scale(1.05);
 }
 
-.preguntados-opciones-col label:hover,
-.preguntados-opciones-col input[type="radio"]:checked + label {
-  background: linear-gradient(90deg, #e600d3 0%, #1de9b6 100%);
-  color: #232526;
-  border: 2px solid #00e676;
-  transform: scale(1.05);
+/* Botones simplificados */
+.NuevoJuegobtn, .Verificarbtn, .Verificarbtn2, button {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: rgba(0, 30, 60, 0.8);
+  border: 2px solid #00FFFF;
+  border-radius: 25px;
+  padding: 15px 30px;
+  margin: 8px auto;
+  min-width: 200px;
+  max-width: 400px;
+  width: 50%;
+  display: block;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
+.NuevoJuegobtn:hover, .Verificarbtn:hover, .Verificarbtn2:hover, button:hover {
+  background: rgba(0, 40, 80, 0.9);
+  border-color: #00FFFF;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 5px 20px rgba(0, 255, 255, 0.5);
+  text-shadow: 0 0 8px #00FFFF;
+}
+
+/* Botón específico para nuevo juego */
+.NuevoJuegobtn {
+  background: rgba(255, 140, 0, 0.2);
+  border-color: #FF8C00;
+  color: #FFB84D;
+}
+
+.NuevoJuegobtn:hover {
+  background: rgba(255, 140, 0, 0.4);
+  border-color: #FFB84D;
+  box-shadow: 0 5px 20px rgba(255, 140, 0, 0.5);
+  text-shadow: 0 0 8px #FF8C00;
+}
+
+/* Loader simplificado */
+.loader {
+  width: 100%;
+  height: 8px;
+  display: inline-block;
+  position: relative;
+  background: rgba(0, 30, 60, 0.5);
+  border: 1px solid #00FFFF;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 37px;
+  backdrop-filter: blur(5px);
+}
+
+.loader::after {
+  content: '';
+  width: 100px;
+  height: 100%;
+  background: linear-gradient(90deg, #00FFFF, #00D4FF, #00FFFF);
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 10px;
+  box-shadow: 0 0 15px #00FFFF;
+  animation: loaderSimple 2s linear infinite;
+}
+
+@keyframes loaderSimple {
+  0% { left: -100px; }
+  100% { left: 100%; }
+}
+
+/* Snackbar simplificado */
+#snackbar {
+  visibility: hidden;
+  min-width: 300px;
+  margin-left: -150px;
+  margin-bottom: 100px;
+  color: #fff;
+  text-align: center;
+  border-radius: 15px;
+  padding: 20px;
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  bottom: 30px;
+  font-size: 1.1rem;
+  font-family: 'Orbitron', monospace;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  border: 2px solid;
+  box-shadow: 0 0 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#snackbar.Ganador {
+  background: rgba(5, 159, 47, 0.9);
+  border-color: #059F2F;
+  box-shadow: 0 0 20px rgba(5, 159, 47, 0.5);
+}
+
+#snackbar.Perdedor {
+  background: rgba(255, 0, 0, 0.9);
+  border-color: #FF0000;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+#snackbar.show {
+  visibility: visible;
+  animation: snackbarShow 3s ease-in-out;
+}
+
+@keyframes snackbarShow {
+  0%, 100% { opacity: 0; transform: translateY(20px); }
+  10%, 90% { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive design */
 @media (max-width: 900px) {
   .preguntados-flex-row {
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 20px;
   }
+  
   .preguntados-info-col, .preguntados-opciones-col {
     align-items: center;
     margin: 0;
+    width: 90%;
+    max-width: 400px;
   }
-  .preguntados-botones-row {
-    flex-direction: column;
-    gap: 12px;
+  
+  .preguntados-img-col img {
+    width: 280px !important;
+    height: 280px !important;
   }
-}
-
-.ahorcado-overlay-bloqueo {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0,0,0,0.15);
-    z-index: 1000;
-    pointer-events: all;
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  .preguntados-opciones-col label {
+    font-size: 1rem;
+    padding: 12px 25px;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+  }
 }

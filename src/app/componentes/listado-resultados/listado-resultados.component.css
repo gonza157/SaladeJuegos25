@@ -1,5 +1,5 @@
 
-/* CyberGameHub - Futuristic Results Leaderboard */
+/* Sala de Juegos - Futuristic Results Leaderboard */
 
 .listado-root {
     position: relative;
@@ -115,7 +115,6 @@
     0% { box-shadow: 0 0 5px #00D4FF; }
     100% { box-shadow: 0 0 20px #00D4FF, 0 0 30px #00D4FF; }
 }
-
 
 .tabla-container {
     margin-top: 20px;

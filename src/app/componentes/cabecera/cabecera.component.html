@@ -1,25 +1,24 @@
-<!-- CyberGameHub Header Section -->
+<!-- Sala de Juegos Header Section -->
 <header class="cyber-header">
     <div class="header-container">
       <div class="header-content">
         <div class="logo-section">
           <h3 class="cyber-title">
-            <span class="cyber-glow">🎮</span> CyberGameHub
+            <span class="cyber-glow">🎮</span> Sala de Juegos
           </h3>
         </div>
+        
         <!-- Futuristic Navigation -->				
         <nav class="cyber-nav">
-          <div class="user-panel-cyber" >
-            <div *ngIf="!verificarSesion() && !isLoginPage()" class="auth-buttons">
-            <div><a routerLink="login" class="nav-link-cyber">🔐 Acceso</a></div>
-            <div><a routerLink="registro" class="nav-link-cyber register">⚡ Registrarse</a></div>
+          <!-- User Panel - Solo visible cuando hay sesión activa -->
+          <div class="user-panel-cyber" *ngIf="verificarSesion()">
+            <div class="user-info">
+              <div><p class="welcome-msg">👤 Hola {{this.nombre}}!</p></div>
+              <div><a routerLink="/" (click)="cerrarSesion()" class="nav-link-cyber logout">🚪 Desconectar</a></div>
+            </div>
           </div>
-          <div *ngIf="verificarSesion()" class="user-info">
-            <div><p class="welcome-msg">👤 Hola {{this.nombre}}!</p></div>
-            <div><a routerLink="/" (click)="cerrarSesion()" class="nav-link-cyber logout">🚪 Desconectar</a></div>
-            
-          </div></div>
-          <!-- Cyber Menu -->
+
+          <!-- Cyber Menu - Solo visible cuando hay sesión activa -->
           <ul class="cyber-menu" *ngIf="verificarSesion()">
             <li><a routerLink="/juegos" class="menu-item-cyber">🏠 Hub Central</a></li>
             <li><a routerLink="/listado" class="menu-item-cyber">📊 Datos de Juego</a></li>
@@ -31,14 +30,14 @@
                 <li><a routerLink="/quienSoy">🎮 Acerca del Sistema</a></li>
               </ul>
             </li>
-            
-            
           </ul>
+
+          <!-- Menu principal cuando NO hay sesión - vacío para login/registro -->
           <ul class="main-menu primary-menu" *ngIf="!verificarSesion()">
-  
+            <!-- Vacío intencionalmente - Los botones de login/registro están en las páginas correspondientes -->
           </ul>
         </nav>
       </div>
     </div>
-  </header>
+</header>
   

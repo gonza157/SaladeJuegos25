@@ -17,7 +17,6 @@ import { CommonModule } from '@angular/common';
 })
 export class RegistroComponent implements OnInit, OnDestroy {
 
-
   usuario!: Usuario;
   Mensaje!:string;
   contrasena2!:string;
@@ -26,6 +25,7 @@ export class RegistroComponent implements OnInit, OnDestroy {
   logeando=true;
   logueado!:boolean;
   ProgresoDeAncho!:string;
+  emailError: boolean = false; // Nueva propiedad para marcar error en email
 
   clase="progress-bar progress-bar-info progress-bar-striped ";
   subscription: Subscription | null = null;
@@ -74,6 +74,9 @@ export class RegistroComponent implements OnInit, OnDestroy {
 
   async enviar()
   {
+    // Resetear error de email al enviar
+    this.emailError = false;
+    
     if (!this.formRegistro.valid) {
       this.MostarMensaje("Hay datos inválidos en el formulario, por favor revisarlos", true);
       this.markAllFieldsAsTouched();
@@ -115,15 +118,59 @@ export class RegistroComponent implements OnInit, OnDestroy {
         sessionStorage.setItem("user", this.usuario.email);
         sessionStorage.setItem("muestra", "true");
         this.router.navigateByUrl('/juegos', { replaceUrl: true });
-      } else {
-        this.MostarMensaje("Usuario ya registrado, por favor utilice otro correo", true);
-        this.resetForm();
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error en registro:', error);
-      this.MostarMensaje("Error de conexión. Intente nuevamente", true);
-      this.resetForm();
+      // Inmediatamente detener el progreso y mostrar el error
+      this.handleSpecificError(error.message);
     }
+  }
+
+  handleSpecificError(errorType: string) {
+    // Inmediatamente restaurar el formulario
+    this.resetProgress();
+    
+    switch (errorType) {
+      case 'EMAIL_EXISTS':
+        this.emailError = true;
+        this.formRegistro.get('email')?.markAsTouched();
+        this.formRegistro.get('email')?.setErrors({ emailExists: true });
+        this.MostarMensaje("Este email ya está registrado. Por favor, utiliza otro correo electrónico.", true);
+        break;
+      case 'WEAK_PASSWORD':
+        this.formRegistro.get('contrasena')?.markAsTouched();
+        this.formRegistro.get('contrasena')?.setErrors({ weakPassword: true });
+        this.MostarMensaje("La contraseña es muy débil. Por favor, elige una contraseña más segura.", true);
+        break;
+      case 'INVALID_EMAIL':
+        this.emailError = true;
+        this.formRegistro.get('email')?.markAsTouched();
+        this.formRegistro.get('email')?.setErrors({ invalidFormat: true });
+        this.MostarMensaje("El formato del email es inválido.", true);
+        break;
+      default:
+        this.MostarMensaje("Error de conexión. Intente nuevamente.", true);
+    }
+  }
+
+  handleRegistrationError() {
+    // Método simplificado - ya no se usa
+    this.handleSpecificError('EMAIL_EXISTS');
+  }
+
+  resetProgress() {
+    // Detener la barra de progreso
+    if (this.subscription) {
+      this.subscription.unsubscribe();
+      this.subscription = null;
+    }
+    
+    // Restaurar estado inicial
+    this.logeando = true;  // Mostrar el formulario
+    this.progreso = 0;
+    this.ProgresoDeAncho = "0%";
+    this.clase = "progress-bar progress-bar-info progress-bar-striped";
+    this.progresoMensaje = "esperando...";
   }
 
   markAllFieldsAsTouched() {
@@ -135,20 +182,43 @@ export class RegistroComponent implements OnInit, OnDestroy {
   resetForm() {
     this.usuario = new Usuario();
     this.contrasena2 = "";
+    this.emailError = false; // Resetear error de email
     this.logeando = true;
     this.formRegistro.reset();
+    // Limpiar errores personalizados
+    this.formRegistro.get('email')?.setErrors(null);
+  }
+
+  clearEmailError() {
+    // Asegurar que el formulario esté visible
+    if (!this.logeando) {
+      this.logeando = true;
+    }
+    
+    // Limpiar el error de email cuando el usuario empiece a escribir
+    if (this.emailError) {
+      this.emailError = false;
+      const emailControl = this.formRegistro.get('email');
+      if (emailControl?.errors?.['emailExists']) {
+        delete emailControl.errors['emailExists'];
+        if (Object.keys(emailControl.errors).length === 0) {
+          emailControl.setErrors(null);
+        }
+      }
+    }
   }
 
   MostarMensaje(mensaje:string,gano:boolean) {
     this.Mensaje = mensaje;
-   var x = document.getElementById("snackbar");
-   if(gano)
-       x!.className = "show Ganador";
-   var modelo = this;
-   setTimeout(function(){ 
-     x!.className = x!.className.replace("show", "");
-     //modelo.ocultarVerificar=false;
-    }, 3000);
+    
+    // Auto-ocultar el mensaje después de 4 segundos
+    setTimeout(() => {
+      this.Mensaje = "";
+    }, 4000);
+  }
+
+  cerrarMensaje() {
+    this.Mensaje = "";
   }
 
   MoverBarraDeProgreso() {

@@ -5,7 +5,7 @@
     "emailVerified": true,
     "passwordHash": "111111",
     "salt": "",
-    "displayName": "Admin CyberGameHub",
+    "displayName": "Admin Sala de Juegos",
     "customClaims": "{\"role\":\"admin\"}"
   },
   {

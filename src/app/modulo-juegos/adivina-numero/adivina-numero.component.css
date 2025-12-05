@@ -1,4 +1,4 @@
-/* CyberGameHub - Cyber Aim Protocol Styles */
+/* Sala de Juegos - Cyber Aim Protocol Styles */
 
 /* Main Arena Container */
 .cyber-aim-arena {
@@ -8,7 +8,7 @@
         var(--dark-space, #040B14) 0%, 
         var(--secondary-dark, #0B1426) 50%, 
         var(--medium-dark, #1A2332) 100%);
-    padding: 20px;
+    padding: 80px 20px 20px;
     overflow: hidden;
 }
 
@@ -325,7 +325,7 @@
 /* Responsive Design */
 @media (max-width: 768px) {
     .cyber-aim-arena {
-        padding: 15px 10px;
+        padding: 70px 10px 15px;
     }
     
     .aim-header-cyber {
@@ -365,7 +365,7 @@
 
 @media (max-width: 480px) {
     .cyber-aim-arena {
-        padding: 10px 5px;
+        padding: 60px 5px 10px;
     }
     
     .aim-header-cyber {

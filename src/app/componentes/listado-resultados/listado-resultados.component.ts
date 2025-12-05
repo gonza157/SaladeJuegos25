@@ -34,15 +34,43 @@ export class ListadoResultadosComponent implements OnInit {
       
       this.resultados = [];
       querySnapshot.forEach((doc) => {
+        const data = doc.data();
         this.resultados.push({
           id: doc.id,
-          ...doc.data()
+          ...data
         });
       });
       
     } catch (error) {
-      console.error('Error al cargar los resultados:', error);
+      console.error('❌ Error al cargar los resultados:', error);
       this.resultados = [];
+    }
+  }
+
+  formatearFecha(fecha: any): string {
+    try {
+      if (!fecha) return 'Sin fecha';
+      
+      // Si es un Timestamp de Firebase
+      if (fecha.toDate && typeof fecha.toDate === 'function') {
+        return fecha.toDate().toLocaleDateString('es-ES');
+      }
+      
+      // Si es un objeto Date
+      if (fecha instanceof Date) {
+        return fecha.toLocaleDateString('es-ES');
+      }
+      
+      // Si es un string
+      if (typeof fecha === 'string') {
+        return new Date(fecha).toLocaleDateString('es-ES');
+      }
+      
+      // Por defecto
+      return 'Fecha inválida';
+    } catch (error) {
+      console.error('Error al formatear fecha:', error);
+      return 'Error de fecha';
     }
   }
 }

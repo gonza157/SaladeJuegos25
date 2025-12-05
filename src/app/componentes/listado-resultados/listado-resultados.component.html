@@ -24,7 +24,7 @@
                         [class.fila-impar]="i % 2 === 1">
                         <td class="usuario-cell">{{ resultado.usuario }}</td>
                         <td class="juego-cell">{{ resultado.juego }}</td>
-                        <td class="fecha-cell">{{ resultado.fecha?.toDate() | date: 'dd-MM-yyyy' }}</td>
+                        <td class="fecha-cell">{{ formatearFecha(resultado.fecha) }}</td>
                         <td class="puntos-cell">{{ resultado.puntos }}</td>
                     </tr>
                 </tbody>

@@ -1,5 +1,5 @@
 
-/* CyberGameHub - Quantum Survey Interface */
+/* Sala de Juegos - Quantum Survey Interface */
 
 .encuesta-titulo-principal {
     color: #00D4FF;
@@ -248,11 +248,13 @@ select {
     padding: 15px 20px;
     border: 2px solid rgba(0, 212, 255, 0.3);
     border-radius: 12px;
-    background-color: #1A2332;
-    color: #00FFFF;
+    background-color: #1A2332 !important;
+    color: #00FFFF !important;
     font-size: 1rem;
     font-family: 'Segoe UI', sans-serif;
     font-weight: bold;
+    line-height: 1.4;
+    text-indent: 0;
 }
 
 input[type="text"]:focus,
@@ -282,6 +284,8 @@ select:focus {
     background-size: 20px;
     padding-right: 50px;
     cursor: pointer;
+    text-align: left;
+    text-align-last: left;
 }
 
 .custom-select option {
@@ -296,14 +300,46 @@ select:focus {
 
 /* Estilos simplificados para el campo frecuencia */
 #frecuencia {
-    background-color: #1A2332;
-    color: #00FFFF;
-    font-weight: bold;
+    background-color: #1A2332 !important;
+    color: #00FFFF !important;
+    font-weight: bold !important;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    display: block;
+    height: auto;
+    min-height: 50px;
+    vertical-align: middle;
 }
 
 #frecuencia option {
-    background-color: #1A2332;
-    color: #FFFFFF;
+    background-color: #1A2332 !important;
+    color: #FFFFFF !important;
+    padding: 10px !important;
+}
+
+/* Fix específico para mostrar texto seleccionado */
+select#frecuencia:not([multiple]) {
+    background: #1A2332 !important;
+    color: #00FFFF !important;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* Fix específico para navegadores webkit */
+select#frecuencia::-webkit-inner-spin-button,
+select#frecuencia::-webkit-outer-spin-button {
+    display: none;
+}
+
+select#frecuencia::-webkit-calendar-picker-indicator {
+    display: none;
+}
+
+/* Forzar renderizado correcto del texto */
+select#frecuencia {
+    -webkit-text-fill-color: #00FFFF !important;
+    text-fill-color: #00FFFF !important;
 }
 
 ::placeholder {

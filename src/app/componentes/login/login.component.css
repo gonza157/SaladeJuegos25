@@ -905,3 +905,18 @@ input.form-control, input[type="text"], input[type="password"], input[type="emai
     font-style: italic;
     opacity: 0.9;
 }
+
+/* Media queries para pantallas ultra grandes solamente */
+@media (min-width: 2560px) {
+    .cyber-login-container {
+        transform: scale(0.8);
+        transform-origin: center;
+    }
+}
+
+@media (min-width: 3440px) {
+    .cyber-login-container {
+        transform: scale(0.7);
+        transform-origin: center;
+    }
+}

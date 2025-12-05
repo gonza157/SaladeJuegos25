@@ -1,4 +1,4 @@
-/* CyberGameHub - Futuristic Gaming Platform Styles */
+/* Sala de Juegos - Futuristic Gaming Platform Styles */
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;600&display=swap');
 
 /* Global Futuristic Variables */
@@ -25,8 +25,9 @@ body, html {
   font-family: 'Exo 2', sans-serif;
   background: linear-gradient(135deg, var(--dark-space) 0%, var(--secondary-dark) 50%, var(--medium-dark) 100%);
   color: var(--text-light);
-  height: 100vh;
+  min-height: 100vh;
   overflow-x: hidden;
+  font-size: clamp(14px, 2vw, 16px);
 }
 
 /* Optimized Background */

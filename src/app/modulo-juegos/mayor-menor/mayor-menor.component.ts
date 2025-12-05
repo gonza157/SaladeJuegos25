@@ -27,7 +27,7 @@ export class MayorMenorComponent implements OnInit {
   mostrarFin: boolean = false;
   numero!: number;
   teclasBloqueadas: boolean = false;
-  public name ="Cartas Cuánticas"
+  public name ="Mayor y Menor"
 
 
   cartas: Carta[] = [
@@ -229,7 +229,7 @@ export class MayorMenorComponent implements OnInit {
         usuario: usuario,
         fecha: fecha,
         puntos: this.puntos,
-        juego: 'Cartas Cuánticas'
+        juego: 'Mayor y Menor'
       };
 
       const col = collection(this.firestore, 'listaResultado');

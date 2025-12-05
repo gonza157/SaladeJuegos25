@@ -29,7 +29,7 @@ export class PreguntadosComponent {
   teclasBloqueadas: boolean = false;
   mostrarFin: boolean = false;
   intentos: number = 0;
-  public name ="Preguntados Harry Potter"
+  public name ="Preguntados"
 
 
   constructor(private hpService: HpImageService, private firestore: Firestore) {}
@@ -206,7 +206,17 @@ export class PreguntadosComponent {
 
   reiniciar2()
     {
-      window.location.reload();
+      this.mostrarFin = false;
+      this.cargo = false;
+      this.termino = false;
+      this.cuenta = 0;
+      this.puntos = 0;
+      this.vidas = 5;
+      this.intentos = 0;
+      this.eleccion = "";
+      this.opciones = [];
+      this.reiniciarNombres();
+      this.traerPersonajes();
     }
 
   async guardarResultado() {
@@ -218,7 +228,7 @@ export class PreguntadosComponent {
         usuario: usuario,
         fecha: fecha,
         puntos: this.puntos,
-        juego: 'Preguntados Harry Potter'
+        juego: 'Preguntados'
       };
 
       const col = collection(this.firestore, 'listaResultado');

@@ -1,4 +1,4 @@
-/* CyberGameHub Header Styles */
+/* Sala de Juegos Header Styles */
 html,
 body {
 	height: 100%;
@@ -138,11 +138,13 @@ body {
 	margin: 0;
 	padding: 0;
 	display: flex;
-	gap: 20px;
+	gap: 15px;
+	align-items: center;
 }
 
 .cyber-menu li {
 	position: relative;
+	flex: 0 0 auto;
 }
 
 .menu-item-cyber {
@@ -150,8 +152,8 @@ body {
 	text-decoration: none;
 	font-family: 'Orbitron', monospace;
 	font-weight: 600;
-	font-size: 14px;
-	padding: 10px 16px;
+	font-size: clamp(10px, 1.2vw, 14px);
+	padding: clamp(6px, 1vw, 10px) clamp(10px, 1.5vw, 16px);
 	border: 1px solid rgba(0, 212, 255, 0.3);
 	border-radius: 6px;
 	transition: all 0.3s ease;
@@ -159,6 +161,18 @@ body {
 	letter-spacing: 1px;
 	display: block;
 	background: rgba(26, 35, 50, 0.5);
+	white-space: nowrap;
+}
+
+/* Estilo específico para admin menu */
+.admin-menu {
+	order: 5; /* Para que aparezca al final */
+}
+
+.admin-menu .menu-item-cyber {
+	background: rgba(26, 35, 50, 0.7);
+	border: 1px solid rgba(255, 165, 0, 0.4);
+	color: #FFA500;
 }
 
 .menu-item-cyber:hover {
@@ -166,6 +180,13 @@ body {
 	background: linear-gradient(45deg, var(--primary-cyber, #00D4FF), var(--accent-cyan, #00FFFF));
 	box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
 	text-decoration: none;
+	transform: translateY(-2px);
+}
+
+.admin-menu .menu-item-cyber:hover {
+	color: var(--secondary-dark, #0B1426);
+	background: linear-gradient(45deg, #FFA500, #FFD700);
+	box-shadow: 0 0 20px rgba(255, 165, 0, 0.6);
 	transform: translateY(-2px);
 }
 
@@ -462,6 +483,10 @@ ol {
 		gap: 15px;
 	}
 	
+	.cyber-menu {
+		gap: 12px;
+	}
+	
 	.nav-link-cyber {
 		font-size: 12px;
 		padding: 6px 12px;
@@ -483,17 +508,22 @@ ol {
 	
 	.cyber-nav {
 		gap: 10px;
-		flex-wrap: wrap;
 	}
 	
-	.nav-link-cyber {
-		font-size: 10px;
-		padding: 4px 8px;
+	.cyber-menu {
+		gap: 8px;
+		justify-content: center;
+	}
+	
+	.nav-link-cyber, .menu-item-cyber {
+		font-size: clamp(9px, 2vw, 12px);
+		padding: clamp(4px, 1vw, 8px) clamp(6px, 1.5vw, 12px);
 		letter-spacing: 0.5px;
 	}
 	
 	.user-panel-cyber {
 		gap: 10px;
+		justify-content: center;
 	}
 	
 	.auth-buttons, .user-info {
@@ -515,21 +545,32 @@ ol {
 	.cyber-nav {
 		width: 100%;
 		justify-content: center;
-		gap: 8px;
+		gap: 6px;
+	}
+	
+	.user-panel-cyber {
+		width: 100%;
+		justify-content: center;
+		margin-bottom: 5px;
 	}
 	
 	.cyber-menu {
-		flex-wrap: wrap;
 		justify-content: center;
-		gap: 5px;
+		gap: 4px;
+	}
+	
+	.menu-item-cyber {
+		padding: 5px 8px;
+		font-size: 8px;
+		letter-spacing: 0.3px;
 	}
 	
 	.nav-link-cyber {
-		font-size: 9px;
-		padding: 3px 6px;
+		font-size: 8px;
+		padding: 4px 6px;
 	}
 	
 	.welcome-msg {
-		font-size: 11px;
+		font-size: 9px;
 	}
 }

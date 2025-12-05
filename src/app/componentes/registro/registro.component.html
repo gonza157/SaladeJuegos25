@@ -1,4 +1,4 @@
-<!-- CyberGameHub Registration Terminal -->
+<!-- Sala de Juegos Registration Terminal -->
 <div class="cyber-registration-arena">
   <!-- Cyber Background Grid -->
   <div class="cyber-grid-background"></div>
@@ -71,12 +71,14 @@
                    class="cyber-input" 
                    name="email" 
                    formControlName="email"
-                   [class.cyber-error]="formRegistro.get('email')?.invalid && formRegistro.get('email')?.touched">
+                   (input)="clearEmailError()"
+                   [class.cyber-error]="(formRegistro.get('email')?.invalid && formRegistro.get('email')?.touched) || emailError">
             <div class="cyber-input-border"></div>
           </div>
-          <div *ngIf="formRegistro.get('email')?.invalid && formRegistro.get('email')?.touched" class="cyber-error-msg">
-            <small *ngIf="formRegistro.get('email')?.errors?.['required']">⚠️ El email es requerido</small>
-            <small *ngIf="formRegistro.get('email')?.errors?.['email']">⚠️ Formato de email inválido</small>
+          <div *ngIf="(formRegistro.get('email')?.invalid && formRegistro.get('email')?.touched) || emailError" class="cyber-error-msg">
+            <small *ngIf="formRegistro.get('email')?.errors?.['required'] && !emailError">⚠️ El email es requerido</small>
+            <small *ngIf="formRegistro.get('email')?.errors?.['email'] && !emailError">⚠️ Formato de email inválido</small>
+            <small *ngIf="formRegistro.get('email')?.errors?.['emailExists'] || emailError">⚠️ Este email ya está registrado. Intenta con otro correo.</small>
           </div>
           
           <!-- Contraseña Field -->
@@ -96,6 +98,7 @@
             <small *ngIf="formRegistro.get('contrasena')?.errors?.['required']">⚠️ La contraseña es requerida</small>
             <small *ngIf="formRegistro.get('contrasena')?.errors?.['minlength']">⚠️ Mínimo 6 caracteres</small>
             <small *ngIf="formRegistro.get('contrasena')?.errors?.['maxlength']">⚠️ Máximo 8 caracteres</small>
+            <small *ngIf="formRegistro.get('contrasena')?.errors?.['weakPassword']">⚠️ La contraseña es muy débil. Usa una combinación de letras, números y símbolos.</small>
           </div>
           
           <!-- Confirmar Contraseña Field -->
@@ -148,9 +151,10 @@
       </div>
 
       <!-- Cyber Notification System -->
-      <div class="cyber-notification" [class.show]="Mensaje">
+      <div class="cyber-notification" [class.show]="Mensaje && Mensaje.length > 0" *ngIf="Mensaje && Mensaje.length > 0">
         <span class="notification-icon">🔔</span>
         <span class="notification-text">{{Mensaje}}</span>
+        <button class="notification-close" (click)="cerrarMensaje()">×</button>
       </div>
     </div>
   </div>
